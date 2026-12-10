@@ -1,0 +1,195 @@
+---
+title: "Colour for designers and artists: colour spaces, palettes, contrast and print"
+description: "A practical colour guide for hobby designers, illustrators and small businesses in India: RGB, CMYK and OKLCH explained, building a palette, WCAG 2.2 contrast ratios for readable text, colour-blind-safe choices, why screen colours shift in print, and how to brief an Indian print shop."
+slug: colour-basics-designers-india
+hub: leisure
+category: design-and-art
+subcategory: colour
+tags: [colour, colour-theory, wcag, contrast, oklch, cmyk, print, accessibility, india-vs-world]
+type: supporting
+tldr: "Screens mix light in RGB; printers mix ink in CMYK, so bright screen colours often print duller. Build palettes from one or two main colours plus neutrals, and pick shades in a perceptual space such as OKLCH so steps look even. For readable text, WCAG 2.2 level AA asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text. Never use colour alone to carry meaning, because about 1 in 12 men has some colour vision deficiency. Ask your print shop for a proof before a big run."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum
+  - https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable/Color_contrast
+  - https://www.w3.org/TR/css-color-4/
+  - https://www.color.org/
+  - https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness
+---
+
+<Callout type="note" title="About this guide">
+Contrast rules here follow WCAG 2.2 as published by the W3C, checked on 11 December 2026. Print advice is general; every press and paper behaves a little differently, so always ask for a proof. This post is part of the design and art category; more posts are listed at [/blog/leisure/design-and-art/](/blog/leisure/design-and-art/).
+</Callout>
+
+## In short
+
+- **RGB is for screens, CMYK is for ink.** The same file can look bright on a phone and dull on paper.
+- **Start a palette small:** one main colour, one accent, and a range of neutrals.
+- **Pick shades in a perceptual space** such as OKLCH, so lighter and darker steps look evenly spaced.
+- **Check contrast.** WCAG 2.2 level AA asks for **4.5:1** for normal text and **3:1** for large text [VERIFIED, W3C].
+- **Do not rely on colour alone.** Add labels, icons or patterns, because colour vision deficiency is common.
+- **Proof before printing** wedding cards, menus, banners or packaging.
+
+## How colour works on screens and on paper
+
+| Model | Used for | How it mixes | Notes |
+| --- | --- | --- | --- |
+| RGB | Phones, monitors, TVs | Adds red, green and blue light | Mixing all three at full gives white |
+| CMYK | Offset and digital printing | Ink absorbs light: cyan, magenta, yellow, black | Mixing all inks gives a muddy dark, so black (K) is separate |
+| Spot colours (such as Pantone) | Logos, packaging | Pre-mixed ink | Exact and consistent, costs more per colour |
+| HSL | Simple colour pickers | Hue, saturation, lightness | Easy to read, but "lightness" does not match what eyes see |
+| OKLCH | Modern CSS and design tools | Lightness, chroma, hue in a perceptual model | Even-looking steps; supported in CSS Color Level 4 [VERIFIED, W3C CSS Color 4] |
+
+### Why your poster printed dull
+
+Screens can show some very saturated colours, such as electric blue or neon green, that CMYK ink cannot reach. These are "out of gamut". When the file is converted to CMYK, the printer picks the nearest printable colour, which is usually duller.
+
+```mermaid
+flowchart LR
+  A[Design in RGB on screen] --> B{Going to print?}
+  B -->|No| C[Export sRGB for web and phones]
+  B -->|Yes| D[Ask the press for its CMYK profile]
+  D --> E[Soft-proof in your app]
+  E --> F[Adjust out-of-gamut colours]
+  F --> G[Print a physical proof]
+  G --> H[Approve the run]
+```
+
+## Building a palette
+
+A palette that works has fewer colours than most beginners use.
+
+| Role | Count | Example use |
+| --- | --- | --- |
+| Main (brand) colour | 1 | Headings, buttons, logo |
+| Accent | 1 | Highlights, call-to-action |
+| Neutrals | 4 to 8 shades | Backgrounds, body text, borders |
+| Status colours | 3 or 4 | Success, warning, error, information |
+
+### Steps that look even
+
+If you make lighter and darker versions of a colour by changing HSL lightness, yellow shades look much brighter than blue shades at the same number. OKLCH fixes most of this because its lightness value is built to match how bright colours look to people. Many design tools and CSS now accept `oklch()` values directly.
+
+A simple method:
+
+1. Pick the main colour.
+2. Keep its hue and chroma, and make 9 to 11 steps of lightness from very light to very dark.
+3. Reduce chroma a little at the very light and very dark ends, where strong colour looks harsh.
+4. Test text on each background step for contrast.
+
+### Colour and meaning in India
+
+Colours carry strong cultural meaning, and the meanings vary by region and community. Red and gold are linked with weddings and festivals in many communities, saffron with religious and political symbolism, green with growth and with some religious identities, and white with mourning in many Hindu traditions but with purity and peace in other contexts. For invitations and festival designs, ask the client what colours their family prefers. For a business brand, think about which audience you serve.
+
+## Contrast: making text readable
+
+Contrast ratio compares the relative brightness of text and background, from 1:1 (no difference) to 21:1 (black on white).
+
+| WCAG 2.2 level | Normal text | Large text (18 pt, or 14 pt bold) | UI parts and graphics |
+| --- | --- | --- | --- |
+| AA | 4.5:1 | 3:1 | 3:1 |
+| AAA | 7:1 | 4.5:1 | Not defined separately |
+
+[VERIFIED, W3C Understanding SC 1.4.3 and MDN.]
+
+<Chart
+  type="bar"
+  title="Minimum contrast ratio required by WCAG 2.2"
+  data={[
+    { label: "AA large text", value: 3 },
+    { label: "AA normal text", value: 4.5 },
+    { label: "AAA large text", value: 4.5 },
+    { label: "AAA normal text", value: 7 }
+  ]}
+  x="label"
+  y="value"
+  source="W3C, WCAG 2.2 Success Criteria 1.4.3 and 1.4.6."
+/>
+
+Practical tips:
+
+- Grey text on white looks elegant but often fails. Mid-grey (#767676) on white is close to the 4.5:1 limit.
+- White text on saffron or yellow almost always fails. Use dark text on bright warm colours.
+- Text over photos needs a dark overlay or a solid band behind it.
+- Low-vision readers, older readers and anyone reading a phone in Indian sunlight benefit from high contrast.
+
+<ToolLink app="design" tool="contrast" label="Check the contrast ratio of your text and background colours" />
+
+## Colour vision deficiency
+
+Colour vision deficiency, often called colour blindness, is common. The most frequent types make red and green hard to tell apart. Estimates often quoted for people of northern European descent are about 1 in 12 men and 1 in 200 women [LIKELY, US National Eye Institute]. Rates differ between populations, but the design lesson is the same everywhere.
+
+| Do | Avoid |
+| --- | --- |
+| Add text labels or icons to coloured markers | Red versus green as the only difference |
+| Use patterns or line styles in charts | Legends that rely on matching colour alone |
+| Choose palettes tested for colour vision deficiency | Many similar hues in one chart |
+| Check designs with a simulator | Assuming "everyone can see it" |
+
+## Printing in India: briefing a press
+
+Most Indian cities have digital print shops for small runs and offset presses for large runs. To get what you expect:
+
+1. **Ask what file they want.** Usually PDF, CMYK, with fonts embedded or outlined.
+2. **Ask for their bleed and safe margin.** Often 3 mm bleed.
+3. **Name the paper.** Weight in GSM (grams per square metre), finish (matte, gloss, textured) and colour.
+4. **Rich black versus plain black.** Large black areas may print greyish with K only; the press may advise a rich black mix. Small text should stay plain K.
+5. **Ask for a proof** on the actual paper. A phone photo of a proof is not a proof.
+6. **Spot colours** for logos on packaging cost more, but stay consistent between runs.
+
+| Paper weight | Typical use |
+| --- | --- |
+| 70 to 90 GSM | Office paper, flyers on a budget |
+| 130 to 170 GSM | Posters, brochures |
+| 250 to 350 GSM | Visiting cards, invitation cards, covers |
+
+[LIKELY; paper names and stock vary by supplier.]
+
+## Monitors and calibration
+
+A bright laptop screen at full brightness makes everything look lighter than it will print. For hobby work, set brightness to medium and avoid "vivid" display modes. For paid print work, a hardware colorimeter is worth it.
+
+## India and the world
+
+| Topic | India | United States | United Kingdom | European Union |
+| --- | --- | --- | --- | --- |
+| Web accessibility rules | Guidelines for Indian Government Websites follow WCAG; the Rights of Persons with Disabilities Act, 2016 requires accessibility | ADA case law and Section 508 for federal sites | Public Sector Bodies Accessibility Regulations 2018 | European Accessibility Act applies to many products and services from June 2025 |
+| Common print paper sizes | ISO A sizes, plus local sizes for cards | US Letter and Tabloid | ISO A sizes | ISO A sizes |
+| Typical print workflow | Local shops, many accept phone files | Online print services | Online and local | Online and local |
+
+[LIKELY for the legal rows; summarised from each jurisdiction's published accessibility framework.]
+
+## Questions people ask
+
+### Should I design in CMYK from the start?
+
+For print-only work, many designers set up a CMYK document from the start. For work used both on screen and in print, design in RGB and soft-proof for print.
+
+### What is the difference between hex and OKLCH?
+
+Hex codes are a way to write sRGB values. OKLCH describes the same colours by lightness, chroma and hue in a way that matches perception better. Both can describe the same colour.
+
+### Is pure black on pure white best for reading?
+
+It has maximum contrast. Some readers find a very slightly softer black or off-white easier on long pages. Keep well above 4.5:1.
+
+## Related posts
+
+- [Design rights in India: logos, the Designs Act and AI art](/blog/design-rights-india-logos-ai-art/)
+- [Free RAW photo editing: darktable and RawTherapee](/blog/free-raw-photo-editing-darktable-rawtherapee/)
+- [Photography in India: the complete guide](/blog/photography-india-complete-guide/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. W3C, Understanding Success Criterion 1.4.3: Contrast (Minimum), WCAG 2.2.
+2. MDN Web Docs, Color contrast.
+3. W3C, CSS Color Module Level 4.
+4. International Color Consortium, color.org.
+5. US National Eye Institute, colour blindness.
