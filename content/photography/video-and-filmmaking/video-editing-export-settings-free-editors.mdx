@@ -1,0 +1,203 @@
+---
+title: "Video editing for beginners: free editors and the right export settings"
+description: "A practical guide to editing video on a phone or computer in India: free editors compared (DaVinci Resolve, Kdenlive, Shotcut, CapCut and phone apps), frame rates and resolution, YouTube's recommended upload bitrates, Instagram and WhatsApp limits, audio levels, captions, music rights, and a simple workflow for slow laptops."
+slug: video-editing-export-settings-free-editors
+hub: leisure
+category: photography
+subcategory: video-and-filmmaking
+tags: [video-editing, davinci-resolve, kdenlive, shotcut, export-settings, youtube, frame-rate, bitrate, captions, india-vs-world]
+type: supporting
+tldr: "Free editors are enough: DaVinci Resolve for colour and power, Kdenlive or Shotcut for light, open-source editing, and phone apps for quick reels. Record and export at the same frame rate. For YouTube, export H.264 MP4 at the resolution you shot; YouTube recommends about 8 Mbps for 1080p at 24 to 30 fps and 12 Mbps at 48 to 60 fps, and 35 to 45 Mbps for 4K at 24 to 30 fps. Keep dialogue loud and clear, add captions, and use only music you have a licence for. On a slow laptop, edit with proxy files."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://support.google.com/youtube/answer/1722171?hl=en
+  - https://www.blackmagicdesign.com/products/davinciresolve
+  - https://kdenlive.org/
+  - https://shotcut.org/
+  - https://www.ebu.ch/publications/r-128
+  - https://www.w3.org/WAI/media/av/captions/
+---
+
+<Callout type="note" title="About this post">
+Export recommendations come from YouTube's own help page and were checked on 11 December 2026. Platform limits change often; check the current help page of each app before a big upload. This post is part of the [photography guide](/blog/photography-india-complete-guide/).
+</Callout>
+
+## In short
+
+- **Free editors are enough** for almost every hobby and small-business video.
+- **Keep the frame rate the same** from shooting to export. YouTube says to upload at the frame rate you recorded [VERIFIED, YouTube Help].
+- **Export H.264 MP4** for most uses. It plays everywhere.
+- **YouTube's recommended SDR bitrates:** 1080p at 8 Mbps (24 to 30 fps) or 12 Mbps (48 to 60 fps); 4K at 35 to 45 Mbps (24 to 30 fps) or 53 to 68 Mbps (48 to 60 fps) [VERIFIED, YouTube Help].
+- **Sound matters more than picture.** Viewers forgive soft video, not bad audio.
+- **Add captions.** They help deaf and hard-of-hearing viewers and anyone watching on mute.
+- **Music needs a licence.** Background film songs trigger copyright claims.
+
+## Free editors compared
+
+| Editor | Platforms | Licence | Strengths | Limits |
+| --- | --- | --- | --- | --- |
+| DaVinci Resolve (free version) | Windows, macOS, Linux | Free, closed source | Professional colour grading, audio (Fairlight), effects | Needs a capable GPU; heavy on older laptops |
+| Kdenlive | Windows, macOS, Linux | Free, open source | Full timeline editor, proxies, good for YouTube work | Occasional stability issues on big projects |
+| Shotcut | Windows, macOS, Linux | Free, open source | Light, many formats, simple | Interface less polished |
+| OpenShot | Windows, macOS, Linux | Free, open source | Very simple | Slower on long projects |
+| Phone apps | Android, iPhone | Free tiers | Quick reels, templates, auto captions | Watermarks or paid features in some apps; files live in the app |
+
+[VERIFIED for licences from each project's site; LIKELY for performance notes, which depend on your hardware.]
+
+```mermaid
+flowchart TD
+  A[What are you making?] --> B{Short reels on a phone?}
+  B -->|Yes| C[Phone editor]
+  B -->|No| D{Do you have a recent GPU?}
+  D -->|Yes| E[DaVinci Resolve]
+  D -->|No| F[Kdenlive or Shotcut with proxies]
+```
+
+## Shooting settings that make editing easier
+
+| Setting | Recommendation | Why |
+| --- | --- | --- |
+| Frame rate | 25 or 30 fps for talking and travel; 50 or 60 for motion and sport | Match your export; 25 fps suits India's 50 Hz lighting and avoids flicker [LIKELY] |
+| Shutter speed | About double the frame rate (1/50 at 25 fps) | Natural motion blur |
+| Resolution | 1080p is plenty for most; 4K if you plan to crop | 4K files are large and slow to edit |
+| Lock exposure and focus | Tap and hold on the phone | Stops brightness jumping |
+| Audio | A clip-on microphone near the mouth | Clear voice beats any camera upgrade |
+| Stability | Tripod or two hands, elbows in | Shaky footage tires viewers |
+
+### Flicker under Indian lights
+
+India's mains power runs at 50 Hz. Cheap LED and tube lights can flicker at that rate, which shows as bands in video shot at 30 or 60 fps. Shooting at 25 or 50 fps, or setting the shutter to 1/50 or 1/100, usually removes it [LIKELY].
+
+## A simple editing workflow
+
+```mermaid
+flowchart LR
+  A[Copy footage to one project folder] --> B[Make proxies if the laptop is slow]
+  B --> C[Rough cut: keep only the best takes]
+  C --> D[Fine cut: trim, order, pace]
+  D --> E[Audio: levels, noise, music]
+  E --> F[Colour: exposure and white balance]
+  F --> G[Titles and captions]
+  G --> H[Export and watch it once fully]
+```
+
+1. **One folder per project,** with subfolders for footage, audio, graphics and exports.
+2. **Rough cut first.** Remove mistakes and long pauses before fine-tuning.
+3. **Cut on action** or at the end of a sentence for natural edits.
+4. **Fix audio before colour.** Bad audio makes people click away.
+5. **Watch the final export** from start to finish before uploading.
+
+### Proxies for slow laptops
+
+A proxy is a smaller, lighter copy of each clip used only while editing. The editor swaps the original back in for export. Kdenlive, Shotcut and DaVinci Resolve all support proxies [LIKELY]. On a laptop with 8 GB of RAM and no dedicated GPU, proxies often turn a stuttering timeline into a smooth one.
+
+## Audio levels
+
+| Element | Target loudness | Notes |
+| --- | --- | --- |
+| Speech | Peaks around -6 to -10 dBFS | Clear and consistent |
+| Background music | 15 to 20 dB below speech | Should not compete with words |
+| Whole video | About -14 LUFS integrated for YouTube and streaming is a common target [LIKELY] | Platforms normalise loudness |
+| Broadcast TV | -23 LUFS under EBU R 128 [VERIFIED, EBU] | Not needed for YouTube |
+
+Use the editor's noise reduction lightly. Too much makes voices sound robotic.
+
+## Export settings
+
+### YouTube
+
+YouTube recommends MP4 with H.264 video and AAC audio, progressive scan, and the same frame rate as recorded [VERIFIED, YouTube Help].
+
+| Resolution | Bitrate at 24 to 30 fps | Bitrate at 48 to 60 fps |
+| --- | --- | --- |
+| 1080p | 8 Mbps | 12 Mbps |
+| 1440p | 16 Mbps | 24 Mbps |
+| 4K (2160p) | 35 to 45 Mbps | 53 to 68 Mbps |
+
+[VERIFIED for 1080p and 4K from YouTube's help page; LIKELY for 1440p.]
+
+<Chart
+  type="bar"
+  title="YouTube recommended upload bitrate, SDR, 24 to 30 fps (Mbps)"
+  data={[
+    { label: "1080p", value: 8 },
+    { label: "1440p", value: 16 },
+    { label: "4K (upper)", value: 45 }
+  ]}
+  x="label"
+  y="value"
+  source="YouTube Help, recommended upload encoding settings. 4K shows the upper end of the 35 to 45 Mbps range."
+/>
+
+Tips:
+
+- Upload a **1440p or 4K** export of 1080p footage only if you want YouTube's higher-quality encode; it uses more of your data.
+- **Upload on Wi-Fi or fibre.** A 10-minute 4K file can be several gigabytes.
+- Keep a high-quality master export on a drive.
+
+### Reels, Shorts and WhatsApp
+
+| Platform | Shape | Notes |
+| --- | --- | --- |
+| Instagram Reels and YouTube Shorts | Vertical 9:16, 1080 × 1920 | Keep text away from the bottom and right edges, where buttons sit |
+| WhatsApp | Any; vertical common | WhatsApp compresses heavily unless you send as a document or use its HD option [LIKELY] |
+| Facebook and LinkedIn | 1:1, 4:5 or 16:9 | Square and 4:5 take more feed space |
+
+## Captions
+
+Captions help deaf and hard-of-hearing viewers, people watching on mute, and viewers following a second language [VERIFIED, W3C WAI media guidance].
+
+- Use your editor's or the platform's **auto captions**, then correct the mistakes. Auto captions often get Indian names, places and Hinglish wrong.
+- Keep each caption to **one or two short lines**.
+- Upload a separate caption file (SRT) to YouTube where you can, so viewers can turn captions on or off.
+- Use a readable font with a dark background box for burned-in captions.
+
+## Music and copyright
+
+- Film and album songs are owned by labels and music publishers. Using them in your video can lead to copyright claims, muted audio or blocked videos.
+- Use the **YouTube Audio Library**, music under clear Creative Commons licences, or tracks you have licensed.
+- A cover song still needs rights to the composition. See our post on [music copyright, IPRS, PPL and covers in India](/blog/music-copyright-iprs-ppl-covers-india/).
+
+## India and the world
+
+| Topic | India | United States | United Kingdom | European Union |
+| --- | --- | --- | --- | --- |
+| Mains frequency (flicker) | 50 Hz | 60 Hz | 50 Hz | 50 Hz |
+| Common video frame rate | 25 or 50 fps for flicker-free indoor work; 30 also common | 30 or 60 fps | 25 or 50 fps | 25 or 50 fps |
+| Broadcast loudness standard | Broadcasters follow international norms [LIKELY] | ATSC A/85, -24 LKFS | EBU R 128, -23 LUFS | EBU R 128 |
+
+## Questions people ask
+
+### Can I edit 4K video on a budget laptop?
+
+Usually with proxies, yes. Rendering the final export will be slow, so start it before bed and keep the laptop on mains power.
+
+### Which format should I archive in?
+
+Keep the original camera files and a high-bitrate master export. Delete intermediate files only after the project is finished.
+
+### Why does my video look washed out after upload?
+
+Usually a colour range or colour space mismatch between the editor and the platform. Export in standard Rec. 709 with the editor's default settings for web delivery.
+
+## Related posts
+
+- [Photography in India: the complete guide](/blog/photography-india-complete-guide/), the pillar for this category.
+- [Phone photography settings that actually help](/blog/phone-photography-settings-guide/)
+- [Drone rules in India for hobbyists](/blog/drone-rules-india-hobbyists/)
+- [Esports in India: careers, tournaments and teams](/blog/esports-india-careers-tournaments/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. YouTube Help, "YouTube recommended upload encoding settings".
+2. Blackmagic Design, DaVinci Resolve product page.
+3. Kdenlive and Shotcut project sites.
+4. European Broadcasting Union, R 128 loudness recommendation.
+5. W3C WAI, captions and subtitles guidance.
