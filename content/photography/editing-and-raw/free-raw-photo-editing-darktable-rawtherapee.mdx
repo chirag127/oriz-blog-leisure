@@ -1,0 +1,199 @@
+---
+title: "Free RAW photo editing: darktable and RawTherapee compared with Lightroom"
+description: "How to edit RAW photos without a subscription: what RAW files are, how darktable and RawTherapee compare with Adobe Lightroom, a step-by-step editing workflow, colour spaces and export settings for web and print, and a simple backup plan for Indian homes."
+slug: free-raw-photo-editing-darktable-rawtherapee
+hub: leisure
+category: photography
+subcategory: editing-and-raw
+tags: [raw-editing, darktable, rawtherapee, lightroom, colour-management, photo-editing, open-source]
+type: supporting
+tldr: "darktable and RawTherapee are free, open-source RAW editors for Windows, macOS and Linux. darktable also manages your photo library, like Lightroom. RawTherapee focuses on processing quality. Both are non-destructive: your original RAW is never changed. A good order is: crop, white balance, exposure, highlights and shadows, colour, local fixes, noise and sharpening, then export. Use sRGB for web and phones, and keep three backups of your RAW files."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://www.darktable.org/
+  - https://docs.darktable.org/usermanual/stable/en/
+  - https://rawtherapee.com/
+  - https://rawpedia.rawtherapee.com/
+  - https://www.adobe.com/in/products/photoshop-lightroom/plans.html
+  - https://www.gimp.org/
+---
+
+<Callout type="note" title="Not sponsored">
+None of the software here paid for a mention. darktable and RawTherapee are free and open source. Adobe pricing in India changes; check Adobe's India plans page. Checked on 11 December 2026. This post is part of the [complete photography guide](/blog/photography-india-complete-guide/).
+</Callout>
+
+## In short
+
+- **RAW files keep everything the sensor saw.** They let you fix white balance and recover highlights and shadows far better than a JPEG.
+- **darktable** is a free RAW editor and photo library.
+- **RawTherapee** is a free RAW editor known for detailed processing.
+- **Lightroom** is polished and popular but needs a subscription.
+- **All three are non-destructive.** Edits are stored as instructions; the original file is untouched.
+- **Export in sRGB** for web and phones.
+
+## What a RAW file is
+
+A RAW file is the sensor's data before the camera turns it into a picture. The camera, or your editor, must "develop" it: choose colours, brightness, sharpening and noise reduction. A JPEG is the camera's own development, baked in and compressed.
+
+| | RAW | JPEG |
+| --- | --- | --- |
+| Bit depth | Usually 12 or 14 bits per channel | 8 bits per channel |
+| White balance | Set freely later | Baked in; hard to change |
+| Highlight recovery | Often one to two stops | Little |
+| File size | Large | Small |
+| Ready to share | No | Yes |
+
+Each camera brand has its own RAW format: CR3 (Canon), NEF (Nikon), ARW (Sony), RAF (Fujifilm), ORF (OM System), DNG (many phones and some cameras). Free editors support most of them, but very new cameras can take a few months to be supported.
+
+## The three editors compared
+
+| | darktable | RawTherapee | Adobe Lightroom |
+| --- | --- | --- | --- |
+| Cost | Free | Free | Subscription |
+| Licence | Open source (GPL) | Open source (GPL) | Proprietary |
+| Platforms | Windows, macOS, Linux | Windows, macOS, Linux | Windows, macOS, mobile, web |
+| Photo library | Yes (lighttable, tags, ratings) | Basic file browser | Yes, strong |
+| Masks and local edits | Yes, drawn and parametric masks | Limited local adjustments | Yes, including AI subject and sky masks |
+| Learning curve | Steep at first | Moderate to steep | Gentle |
+| Cloud sync | No built-in cloud | No | Yes |
+| Best for | People who want one free tool for library and editing | Careful processing of single images | People who want speed and sync and accept the cost |
+
+[VERIFIED for licence and platforms from the projects' sites. Feature comparisons are LIKELY and change with releases.]
+
+Other free tools fill gaps:
+
+- **GIMP** for pixel editing, retouching and layers.
+- **digiKam** for managing very large libraries.
+- **Snapseed** on phones.
+
+## A workflow that works in any editor
+
+```mermaid
+flowchart TD
+  A[Copy cards to the computer and a backup drive] --> B[Import into darktable or browse in RawTherapee]
+  B --> C[Rate: reject, keep, best]
+  C --> D[Edit only the best]
+  D --> E[Crop and straighten]
+  E --> F[White balance]
+  F --> G[Exposure and tone: highlights, shadows]
+  G --> H[Colour and saturation]
+  H --> I[Local fixes: dodge, burn, spots]
+  I --> J[Noise reduction and sharpening]
+  J --> K[Export for its use]
+```
+
+### Step by step in darktable
+
+1. **Import** a folder. darktable keeps edits in a database and in small sidecar files (XMP) next to each photo.
+2. **Culling:** in the lighttable view, press 1 to 5 for stars and R to reject.
+3. **Open** a photo in the darkroom view.
+4. **Crop and rotate** with the crop module.
+5. **White balance:** use the colour calibration module. Pick a neutral grey or white area.
+6. **Exposure:** use the exposure module to set mid-tones.
+7. **Tone mapping:** filmic or sigmoid compresses the scene's range so highlights and shadows fit. Start with the defaults.
+8. **Colour:** colour balance rgb for saturation and vibrance.
+9. **Local edits:** use drawn masks on modules such as exposure to brighten a face or darken a sky.
+10. **Details:** denoise (profiled) and diffuse or sharpen.
+11. **Export** from the lighttable with the export module.
+
+### Step by step in RawTherapee
+
+1. Open the **file browser** and double-click a photo.
+2. **Exposure** tab: use the auto levels as a start, then adjust exposure, highlight compression and shadows.
+3. **Colour** tab: white balance and vibrance.
+4. **Detail** tab: sharpening (capture sharpening is a good default) and noise reduction.
+5. **Transform** tab: crop, rotate and lens correction.
+6. **Save** with the queue button, which processes images in the background.
+
+### Indian scenes that need special care
+
+| Scene | Common problem | Fix |
+| --- | --- | --- |
+| Tube light plus warm bulb at home | Green or orange cast | Pick white balance from a white wall; use local masks for mixed areas |
+| White marble in sun | Blown highlights | Lower exposure, raise shadows, use tone mapping |
+| Festival lights | Clipped reds and oranges | Reduce saturation of reds; lower exposure slightly |
+| Haze in north Indian winter | Flat, grey | Add local contrast and a little dehaze; do not overdo |
+| Dark skin tones under harsh light | Muddy shadows | Lift shadows gently; avoid heavy contrast; check skin hue |
+
+## Colour spaces and export
+
+| Use | Colour space | Format | Size |
+| --- | --- | --- | --- |
+| Web, social media, phones | sRGB | JPEG, quality about 85 to 90 | Long edge about 2048 px |
+| Printing at a lab | Ask the lab; usually sRGB, sometimes Adobe RGB | JPEG or TIFF | Print size at 300 pixels per inch |
+| Archive of edited master | Wide gamut (Adobe RGB or ProPhoto RGB) | 16-bit TIFF | Full size |
+
+If colours look dull or oversaturated after upload, the file was probably exported in a wide colour space. Re-export in sRGB.
+
+### Print sizes at 300 ppi
+
+| Print | Pixels needed |
+| --- | --- |
+| 4 x 6 inch | 1200 x 1800 |
+| 8 x 10 inch | 2400 x 3000 |
+| A4 (8.3 x 11.7 inch) | about 2480 x 3508 |
+| A3 | about 3508 x 4961 |
+
+## Your screen matters
+
+A cheap laptop screen may be too blue or too bright. If you print a lot or sell photos, a hardware colorimeter calibrates the screen. At minimum, edit at medium brightness, not maximum, and check edits on a second device.
+
+## Backups
+
+Your RAW files are the only originals.
+
+<Chart
+  type="bar"
+  title="3-2-1 backup plan: copies of each photo"
+  data={[
+    { label: "Computer drive", value: 1 },
+    { label: "External drive at home", value: 1 },
+    { label: "Copy away from home or in the cloud", value: 1 }
+  ]}
+  x="label"
+  y="value"
+  source="The widely used 3-2-1 rule: three copies, two kinds of storage, one off-site."
+/>
+
+- Back up before formatting a card.
+- In India, power cuts and voltage spikes damage drives. Use a UPS or a surge protector for the computer and backup drive.
+- Check backups twice a year by opening a few old files.
+
+## Questions people ask
+
+### Can darktable open my edits from Lightroom?
+
+Not fully. darktable can import some Lightroom settings, but complex edits do not translate. Start fresh for important photos.
+
+### Why does my RAW look flat and dull at first?
+
+A RAW is not developed yet. The camera's JPEG has contrast and colour added. Editors apply a starting look, which you can adjust.
+
+### Is open-source software safe?
+
+Download only from the official project sites. Open source means the code is public, which many people review.
+
+### Do I need RAW for phone photos?
+
+Not usually. Phone JPEG and HEIF processing is very good. Use RAW on a phone for tricky light you plan to edit.
+
+## Related posts
+
+- [Photography in India: the complete guide](/blog/photography-india-complete-guide/), the pillar for this topic.
+- [Exposure and composition in Indian light](/blog/exposure-and-composition-indian-light/)
+- [Phone photography settings that actually help](/blog/phone-photography-settings-guide/)
+- [Colour for designers and artists](/blog/colour-basics-designers-india/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. darktable, darktable.org, and the darktable user manual.
+2. RawTherapee, rawtherapee.com, and RawPedia.
+3. Adobe, Lightroom plans for India.
+4. GIMP, gimp.org.
