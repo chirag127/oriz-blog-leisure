@@ -1,0 +1,237 @@
+---
+title: "Speedcubing for beginners: methods, buying a cube in India and WCA competition rules"
+description: "How to go from solving a Rubik's Cube once to timed solves: the beginner method, CFOP and other methods, what cube to buy in India, how to practise, and how WCA competitions work, including inspection, penalties and averages."
+slug: speedcubing-beginners-wca-rules
+hub: leisure
+category: games-and-puzzles
+subcategory: speedcubing
+tags: [speedcubing, rubiks-cube, cfop, wca, puzzles, india-vs-world]
+type: supporting
+tldr: "Learn the layer-by-layer beginner method first, then move to CFOP: cross, first two layers, orient last layer, permute last layer. A good magnetic speed cube costs far less than a premium flagship and is enough for years. At World Cube Association competitions you get 15 seconds of inspection; starting after 15 seconds adds a 2-second penalty, and after 17 seconds the solve is a DNF. Most events use an average of five, where the best and worst times are dropped."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://www.worldcubeassociation.org/regulations/
+  - https://www.worldcubeassociation.org/regulations/guidelines.html
+  - https://www.worldcubeassociation.org/competitions?region=India
+  - https://www.worldcubeassociation.org/results/records
+---
+
+<Callout type="note" title="Rules checked on the WCA site">
+Competition rules here follow the World Cube Association Regulations and Guidelines as published on worldcubeassociation.org, checked on 11 December 2026. The WCA updates its regulations, usually from 1 January. Read the current version before a competition. This post is part of the [chess and games guide](/blog/chess-in-india-guide/).
+</Callout>
+
+## In short
+
+- **Anyone can learn to solve a cube** in a few days with the layer-by-layer method.
+- **Speed comes from a better method and better habits**, not only fast fingers. Most fast solvers use CFOP.
+- **You do not need an expensive cube.** A mid-range magnetic 3x3 is enough for a long time.
+- **Official times come from WCA competitions.** India hosts many every year, listed on the WCA site.
+- **Know the inspection rule:** 15 seconds, then +2 seconds, then DNF after 17 seconds.
+
+## What speedcubing is
+
+Speedcubing is solving twisty puzzles, most famously the 3x3 Rubik's Cube, as fast as possible. The World Cube Association (WCA), founded in 2004, sets the rules and keeps the official results and records. It recognises 17 events, including 2x2 to 7x7 cubes, one-handed 3x3, blindfolded solving, fewest moves, Megaminx, Pyraminx, Skewb, Square-1 and Clock [LIKELY; check the WCA events list, which has changed over time].
+
+For most beginners the goal is simple: solve a 3x3 at all, then get under one minute, then under 30 seconds. Each step takes weeks of practice, not years.
+
+## Step 1: solve it once
+
+The beginner method solves the cube in layers.
+
+| Stage | Goal | Typical new algorithms |
+| --- | --- | --- |
+| 1. White cross | Four white edges around the white centre, matching side centres | None; done by intuition |
+| 2. White corners | Finish the first layer | One short trigger, repeated |
+| 3. Middle layer edges | Finish the second layer | Two mirror algorithms |
+| 4. Yellow cross | Edges on top facing up | One algorithm |
+| 5. Yellow corners oriented | Whole top face yellow | One algorithm, repeated |
+| 6. Corners and edges permuted | Everything in place | Two algorithms |
+
+Learn **notation** first. Each face has a letter: R (right), L (left), U (up), D (down), F (front), B (back). A letter alone means a clockwise quarter turn, as if you look at that face. A letter with a dash, such as R', means anticlockwise. R2 means a half turn.
+
+Most people solve their first cube within a weekend using a printed guide or a video. Write down which step you get stuck on. It is nearly always step 3 or step 6, where one wrong move undoes the work.
+
+## Step 2: get faster with CFOP
+
+CFOP is named after its four steps. It is used by most of the fastest solvers.
+
+```mermaid
+flowchart LR
+  C[Cross: 4 edges on the bottom] --> F[F2L: pair corners with edges, insert 4 pairs]
+  F --> O[OLL: make the top face one colour]
+  O --> P[PLL: move top pieces into place]
+```
+
+| Step | What changes from the beginner method | Number of cases |
+| --- | --- | --- |
+| Cross | Solved on the bottom, planned during inspection | Intuitive |
+| F2L | Each corner and its edge go in together | 41 cases, learned mostly by understanding |
+| OLL | Whole top face oriented in one algorithm | 57 cases |
+| PLL | Whole top layer permuted in one algorithm | 21 cases |
+
+You do not have to learn all 78 OLL and PLL algorithms at once. A common path:
+
+1. **Two-look OLL** (about 10 algorithms) and **two-look PLL** (about 6).
+2. Full PLL next, because it gives a large gain for 21 algorithms.
+3. Full OLL last.
+
+### Other methods
+
+| Method | Idea | Who it suits |
+| --- | --- | --- |
+| Roux | Build two side blocks, then solve the rest with mostly middle-slice moves | People who like intuitive solving and fewer algorithms |
+| ZZ | Orient edges first, then solve with fewer cube rotations | Solvers who like planning |
+| Petrus | Build blocks, then orient and finish | Fewest-moves fans |
+
+CFOP has the most learning material, so it is the safe default.
+
+## Step 3: practise well
+
+Fast solvers share a few habits.
+
+- **Slow turning.** Practise solving slowly without pausing. Pauses, not turning speed, are what cost time.
+- **Look-ahead.** While you insert one F2L pair, look for the next one.
+- **Cross planning.** Use inspection to plan the whole cross, then do it with your eyes closed as a drill.
+- **Finger tricks.** Learn to turn with fingers, not wrists. The U turns with an index finger flick, for example.
+- **Timed sessions.** Use a free timer app and track your average of five and average of twelve, not single best times.
+
+### A realistic progress chart
+
+<Chart
+  type="bar"
+  title="Typical 3x3 average for a regular learner (seconds, very rough)"
+  data={[
+    { label: "Week 1, beginner method", value: 120 },
+    { label: "Month 1", value: 60 },
+    { label: "Month 3, two-look CFOP", value: 40 },
+    { label: "Month 6, full PLL", value: 30 },
+    { label: "Year 1+", value: 20 }
+  ]}
+  x="label"
+  y="value"
+  source="Illustrative only. A GUESS from common learner reports, not from a study. Practice time varies hugely."
+/>
+
+## Buying a cube in India
+
+Speed cubes are widely sold in India through online marketplaces and specialist cube shops. Price bands are roughly:
+
+| Type | What you get | Rough price band |
+| --- | --- | --- |
+| Toy-store cube | Stiff, catches often; fine to learn on | Lowest |
+| Budget speed cube | Smooth turning, often magnetic | Low |
+| Mid-range magnetic | Adjustable tension and magnets; enough for years | Medium |
+| Flagship | Many adjustments, small gains for experts | High |
+
+[GUESS on bands; prices vary by brand and seller. Check current listings.]
+
+Tips:
+
+- **Buy from the brand's authorised seller or a known cube shop.** Fake versions of popular models are common and turn badly.
+- **Check the ISI mark if the cube is sold as a toy for children.** Under India's Toys (Quality Control) Order, 2020, toys for children up to 14 years must meet BIS standards and carry the ISI mark [LIKELY, BIS]. Many cubes are sold this way.
+- **Lube is optional.** New cubes usually come pre-lubricated. Use only cube lube made for plastic; household oils can damage it.
+- **Small cubes for small hands.** A 55 mm or 54 mm cube is the usual size; children may prefer a slightly smaller one.
+
+## WCA competitions in India
+
+The WCA competition list lets you filter by country. India has many competitions each year in cities such as Bengaluru, Chennai, Mumbai, Pune, Delhi NCR, Hyderabad and Kolkata [VERIFIED that India has an active listing; count varies, so open the WCA page for the current list].
+
+### How a competition day runs
+
+```mermaid
+flowchart TD
+  A[Register on the WCA site and pay the organiser's fee] --> B[Check in and get your scorecard]
+  B --> C[Hand in your cube; it waits under a cover]
+  C --> D[Called to a station]
+  D --> E[15 seconds of inspection]
+  E --> F[Solve; stop the timer with both hands]
+  F --> G[Judge records time, you sign]
+  G --> H{More attempts?}
+  H -->|Yes| D
+  H -->|No| I[Results posted; cut-offs decide the next round]
+```
+
+### The key rules
+
+| Rule | What it means |
+| --- | --- |
+| Inspection | You may look at the scrambled cube for up to 15 seconds before starting. |
+| Inspection penalty | Starting after 15 seconds and up to 17 seconds adds +2 seconds. After 17 seconds the attempt is a DNF (did not finish). |
+| Stackmat timer | You start with both hands flat on the timer pads, lift to start, and place both hands down to stop. |
+| Off-by-one penalty | If the cube is one move away from solved when you stop, the result gets +2 seconds. More than that is a DNF. |
+| Average of 5 | Five solves; the best and worst are dropped; the mean of the middle three is your result. |
+| Cut-off and time limit | Rounds may have a cut-off you must beat in the first attempts, and a time limit per solve. |
+| Judging | After your round, you usually judge, scramble or run for other competitors. Volunteering is part of the culture. |
+
+[VERIFIED for inspection and averages from the WCA Regulations and Guidelines; read Article A and Article 9 to 10 of the current Regulations for full detail.]
+
+### Example: working out an average of five
+
+Your times: 24.10, 22.55, 27.80, DNF, 23.90.
+
+- Drop the worst: DNF.
+- Drop the best: 22.55.
+- Middle three: 24.10, 27.80, 23.90. Mean: **25.27**.
+
+If two solves are DNF, the average is a DNF, because one of them stays in the middle three.
+
+### Your WCA ID
+
+After your first competition, the WCA gives you an ID based on the year and your name, and your results appear on a public profile. This lets you see national and world rankings. Your name and country appear publicly, so parents of young competitors should know that before registering.
+
+## Cubing for children
+
+Cubing is a good hobby for children: cheap, quiet, portable and social at competitions. A few points:
+
+- Competitions are mixed-age and friendly; parents usually wait in the venue.
+- A child who memorises an algorithm without knowing why may get stuck later. Encourage understanding F2L by trying, not just copying.
+- Hand pain can come from very long sessions. Short, regular practice is better.
+
+## India and the world
+
+| Topic | India | United States | United Kingdom | Europe |
+| --- | --- | --- | --- | --- |
+| Governing rules | WCA Regulations, same worldwide | Same | Same | Same |
+| Local organisation | Volunteer organisers and WCA delegates per region | Large regional championship series | UK championships and regional opens | National associations in many countries |
+| Competitions | Many per year in big cities | Very many per year | Regular events | Very many, with a European Championship |
+| Toy rules for cubes | BIS ISI mark for toys for children up to 14 | ASTM toy safety and CPSC rules | UKCA marking under UK toy safety rules | CE marking under the EU Toy Safety Directive |
+
+[LIKELY for the country summaries. The WCA rules are the same everywhere; consumer toy rules differ by country.]
+
+## Questions people ask
+
+### Is it true that every scramble can be solved in 20 moves?
+
+Yes. In 2010 researchers proved that every position of the 3x3 can be solved in 20 face turns or fewer, the number often called "God's number". Speedcubers use far more moves, around 50 to 60, because human methods trade move count for easy recognition.
+
+### How many positions does a 3x3 cube have?
+
+About 43 quintillion: 43,252,003,274,489,856,000.
+
+### Do I need to memorise many algorithms?
+
+The beginner method needs about seven. Full CFOP needs 78 for the last layer, but you can be fast with far fewer.
+
+### Can I use any cube at a competition?
+
+Mostly yes, as long as it is a standard puzzle with no markings that help solving. Logos are allowed in set places. Read the puzzle rules in the WCA Regulations.
+
+## Related posts
+
+- [Chess in India: the complete guide](/blog/chess-in-india-guide/), the pillar for games and puzzles.
+- [Sudoku, crosswords and puzzle championships in India](/blog/sudoku-and-puzzle-championships-india/)
+- [Board games in India: buying, prices and game cafes](/blog/board-games-india-buying-guide/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. World Cube Association, WCA Regulations.
+2. World Cube Association, WCA Guidelines.
+3. World Cube Association, competition list filtered to India.
+4. World Cube Association, records and rankings.

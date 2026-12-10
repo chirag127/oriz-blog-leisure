@@ -1,0 +1,252 @@
+---
+title: "How FIDE chess ratings work, with worked examples"
+description: "A plain explanation of the FIDE Elo rating system after the March 2024 reform: expected scores, K-factors, the 400-point rule, how a first rating is calculated, and worked examples you can check by hand."
+slug: fide-rating-system-explained
+hub: leisure
+category: games-and-puzzles
+subcategory: chess
+tags: [chess, fide, elo, chess-rating, k-factor, india-vs-world]
+type: supporting
+tldr: "A FIDE rating change is K times your actual score minus your expected score. The expected score comes from the rating gap, capped at 400 points. New players and juniors under 2300 use K = 40, most others use K = 20, and players who have reached 2400 use K = 10. Since 1 March 2024, the lowest rating is 1400, ratings below 2000 got a one-time boost, and a first rating adds two imaginary draws against 1800-rated players."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://handbook.fide.com/chapter/B022024
+  - https://www.fide.com/new-fide-rating-and-title-regulations-come-into-effect/
+  - https://arbiters.fide.com/wp-content/uploads/Publications/Manual/Arbiters_Manual_2024.pdf
+  - https://ratings.fide.com/
+---
+
+<Callout type="note" title="Checked against the FIDE Handbook">
+The rules here follow the FIDE Rating Regulations effective from 1 March 2024 (Handbook section B.02) and the FIDE Arbiters' Manual, September 2024. FIDE amends these rules from time to time. If a number matters to you, for example for a title application, read the current Handbook text. Last checked 11 December 2026.
+</Callout>
+
+This post is part of the [complete guide to chess in India](/blog/chess-in-india-guide/). It explains the maths behind your rating, so you can predict changes yourself and read a rating report without guessing.
+
+## In short
+
+- Every game has an **expected score** for you, worked out from the rating gap.
+- After the game, your rating changes by **K x (actual score - expected score)**.
+- **K** is 40 for new players and most juniors, 20 for most adults, and 10 for players who have ever reached 2400.
+- Rating gaps above **400 points** are treated as 400.
+- Since **1 March 2024**, the floor is **1400**, and first ratings include **two imaginary draws against 1800**.
+
+## The idea behind Elo
+
+Arpad Elo, a physics professor and chess organiser in the United States, designed the system that FIDE adopted in 1970. The idea is simple. Your rating is an estimate of your playing strength. When you play, the system compares what happened with what your rating predicted. If you did better than predicted, your estimate was too low, so it goes up. If you did worse, it goes down.
+
+So a rating is not a reward for winning. It is a running estimate. Beating a much weaker player earns few points because the system already expected you to win.
+
+## Step 1: the expected score
+
+For player A with rating Ra facing player B with rating Rb, the expected score is:
+
+`E = 1 / (1 + 10 ^ ((Rb - Ra) / 400))`
+
+FIDE publishes a lookup table in the Handbook, so arbiters do not use the formula directly. The table and the formula give nearly the same numbers.
+
+| Your rating minus opponent's | Your expected score |
+| --- | --- |
+| +400 or more | 0.92 |
+| +300 | 0.85 |
+| +200 | 0.76 |
+| +100 | 0.64 |
+| +50 | 0.57 |
+| 0 | 0.50 |
+| -50 | 0.43 |
+| -100 | 0.36 |
+| -200 | 0.24 |
+| -300 | 0.15 |
+| -400 or less | 0.08 |
+
+The figures are rounded to two decimals. The FIDE table gives exact values in steps.
+
+<Chart
+  type="line"
+  title="Expected score by rating gap"
+  data={[
+    { label: "-400", value: 0.08 },
+    { label: "-300", value: 0.15 },
+    { label: "-200", value: 0.24 },
+    { label: "-100", value: 0.36 },
+    { label: "0", value: 0.5 },
+    { label: "+100", value: 0.64 },
+    { label: "+200", value: 0.76 },
+    { label: "+300", value: 0.85 },
+    { label: "+400", value: 0.92 }
+  ]}
+  x="label"
+  y="value"
+  source="Calculated from the Elo formula, rounded. FIDE uses an equivalent lookup table."
+/>
+
+### The 400-point rule
+
+If the gap is more than 400 points, FIDE counts it as 400 for rating purposes [VERIFIED, FIDE Handbook B.02]. This protects both players. A strong player does not get almost nothing for a win, and a weaker player does not lose a large amount when beaten by someone far stronger.
+
+## Step 2: the K-factor
+
+K decides how big each change is.
+
+| Player | K |
+| --- | --- |
+| New to the list, until 30 rated games are completed | 40 |
+| Under 18 for the whole year, with a rating below 2300 | 40 |
+| Rating below 2400 and not in the groups above | 20 |
+| Has ever been rated 2400 or more | 10 |
+
+[LIKELY: these are the values in the Handbook and Arbiters' Manual as widely summarised. Read B.02 for the exact wording, for example when a junior's K changes after their birthday, and for the rapid and blitz rules.]
+
+There is also a cap: if the number of games in a rating period times K would exceed a set limit, K is reduced for that period, so a player who plays very many games in one month does not swing wildly. Check the Handbook for the exact limit.
+
+## Step 3: the change
+
+`Change = K x (score - expected score)`
+
+You add up the changes from all games in the rating period. FIDE publishes lists monthly.
+
+## Worked examples
+
+### Example 1: a draw against a stronger player
+
+You are rated 1600 with K = 20. You draw with a 1700 player.
+
+- Gap: -100. Expected score: 0.36.
+- Actual score: 0.5.
+- Change: 20 x (0.5 - 0.36) = 20 x 0.14 = **+2.8**.
+
+### Example 2: a junior beats a much stronger player
+
+A 15-year-old rated 1500 with K = 40 beats a 2000 player.
+
+- Gap: -500, but it counts as -400. Expected score: 0.08.
+- Actual score: 1.
+- Change: 40 x (1 - 0.08) = 40 x 0.92 = **+36.8**.
+
+### Example 3: a whole weekend
+
+An adult rated 1800 with K = 20 plays seven rounds.
+
+| Round | Opponent | Gap | Expected | Result | Change |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1500 | +300 | 0.85 | 1 | +3.0 |
+| 2 | 1950 | -150 | 0.30 | 0 | -6.0 |
+| 3 | 1650 | +150 | 0.70 | 1 | +6.0 |
+| 4 | 1820 | -20 | 0.47 | 0.5 | +0.6 |
+| 5 | 2100 | -300 | 0.15 | 0.5 | +7.0 |
+| 6 | 1780 | +20 | 0.53 | 0 | -10.6 |
+| 7 | 1600 | +200 | 0.76 | 1 | +4.8 |
+
+Total: 4 points from 7, a change of about **+4.8**. The expected values use rounded figures, so the official report may differ by a fraction.
+
+Look at round 6. A loss to a player of almost the same rating costs a lot, because the system expected about half a point. And round 5: a draw against a much stronger player gains more than a win against a weaker one in round 1.
+
+## How a first rating is calculated
+
+Under the 2024 rules, a player without a rating needs results against at least **five rated opponents** before a rating is published. These results can come from more than one event [VERIFIED, FIDE Handbook B.02].
+
+To calculate the first rating, FIDE:
+
+1. Takes your results against rated opponents.
+2. Adds **two imaginary draws against opponents rated 1800**.
+3. Works out your performance from your average opponent and your score, using the same table.
+4. Rounds the result. The first rating is capped at 2200.
+
+### Example 4: a first rating
+
+A new player plays seven games against rated opponents averaging 1600 and scores 4 out of 7.
+
+- Add two imaginary draws against 1800: now 9 games, score 5.
+- Average opponent: (7 x 1600 + 2 x 1800) / 9 = 1644 (rounded).
+- Score fraction: 5 / 9 = 0.56. The FIDE table gives a rating difference of about +43.
+- First rating: about **1687**.
+
+Without the imaginary draws the player would score 0.57 against 1600, which gives about 1650. The draws pull the result towards 1800. For a weaker first event, they pull the rating up. For a very strong one, they pull it down a little. This is the intended effect: a more stable first estimate.
+
+If you score zero, the games do not count towards a first rating. This stops a player from getting a misleadingly low first rating.
+
+## The March 2024 reform in one table
+
+| Change | Before 1 March 2024 | From 1 March 2024 |
+| --- | --- | --- |
+| Rating floor | 1000 | 1400 |
+| Ratings below 2000 | No adjustment | One-time increase of 0.4 x (2000 - old rating) |
+| First rating | Performance from the first games | Performance including two imaginary 1800 draws |
+
+[VERIFIED, FIDE news release "New FIDE Rating and Title Regulations come into effect".]
+
+The one-time increase means a 1000 became 1400, a 1200 became 1520, a 1500 became 1700, and a 1900 became 1940. Ratings of 2000 and above did not change. FIDE explained the reform as a response to deflation at the lower end of the list, caused by large numbers of fast-improving young players.
+
+For Indian players, this matters for three reasons:
+
+1. **Old and new certificates differ.** A school certificate showing 1300 in 2023 and 1620 in 2024 may reflect the adjustment, not 320 points of improvement.
+2. **Rating categories in tournaments shifted.** Many brochures redrew bands such as "below 1600" after the reform.
+3. **Opponent ratings changed overnight.** If you lost to a 1500 in February 2024, that player was about 1700 in March.
+
+## Common misunderstandings
+
+### "I won, so my rating must go up."
+
+Usually, yes, but the size depends on the gap. A win against a much weaker player brings very few points.
+
+### "My online rating says 2000, so my FIDE rating should be 2000."
+
+No. Online pools, time controls and rating systems differ. Lichess uses Glicko-2, not Elo. Use each rating only within its own pool.
+
+### "Playing more games will raise my rating."
+
+Only if you score above expectation. More games give a more accurate estimate. They do not push the number in one direction.
+
+### "Rapid and classical ratings are the same."
+
+No. FIDE keeps separate lists for standard, rapid and blitz. Many players are much stronger at one than another.
+
+## India and the world
+
+| Topic | FIDE (used in India) | US Chess | English Chess Federation | Lichess |
+| --- | --- | --- | --- | --- |
+| System | Elo with a lookup table | Its own Elo-based system with bonus points | Its own rating system, published monthly | Glicko-2 |
+| Floor | 1400 since March 2024 | Individual floors based on peak rating | No public floor rule found | No floor |
+| New players | Five rated opponents, two imaginary 1800 draws | Provisional rating for the first 25 games or so | Provisional rating period | Provisional rating with high uncertainty |
+| Publication | Monthly lists | Updated after each event | Monthly | Instant |
+
+[LIKELY for the non-FIDE columns; they summarise each body's published method. Check each site for current detail.]
+
+Indian players mostly track only FIDE ratings, because AICF uses FIDE ratings for national events and seeding. In the United States, England and Germany, players often hold a national rating as well as a FIDE rating.
+
+## Questions people ask
+
+### When does my new rating appear?
+
+FIDE publishes lists at the start of each month. Results must be submitted by the arbiter and processed before the cut-off. A weekend event late in the month may appear one list later.
+
+### Can I see my rating change before the list comes out?
+
+Yes. Your FIDE profile on ratings.fide.com shows a calculation for events already submitted. Many tournament result sites also show a provisional rating change.
+
+### Why did my K-factor change?
+
+Your K moves from 40 to 20 when you complete 30 rated games as a new adult player, or when a junior turns 18 or reaches 2300. It moves to 10 permanently once you reach 2400.
+
+### Do unrated opponents count?
+
+Games against unrated opponents do not change your rating. They can count towards that opponent's first rating.
+
+## Related posts
+
+- [Chess in India: the complete guide](/blog/chess-in-india-guide/), the pillar for this topic.
+- [Sudoku, crosswords and puzzle championships in India](/blog/sudoku-and-puzzle-championships-india/)
+- [Speedcubing for beginners](/blog/speedcubing-beginners-wca-rules/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. FIDE Handbook, B.02 FIDE Rating Regulations effective from 1 March 2024.
+2. FIDE, "New FIDE Rating and Title Regulations come into effect".
+3. FIDE Arbiters' Manual, September 2024.
+4. FIDE ratings database, ratings.fide.com.
