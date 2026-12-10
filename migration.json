@@ -1,0 +1,205 @@
+{
+  "hub": "leisure",
+  "generated": "2026-12-11",
+  "note": "Old items owned by the leisure hub. Sources stay in oriz-site until the Finalize stage adds 301 redirects. URL guesses follow the old [...slug].astro route; not checked against a live index.",
+  "counts": {
+    "total": 32,
+    "migrated": 0,
+    "merged": 32,
+    "pending": 0
+  },
+  "items": [
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/index.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-1-foundation-90s.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-1-foundation-90s/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-10-modern-hits.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-10-modern-hits/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-2-y2k-2000s.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-2-y2k-2000s/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-3-elite-luxury.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-3-elite-luxury/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-4-supernatural.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-4-supernatural/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-5-mystery-thriller.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-5-mystery-thriller/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-6-gritty-realism.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-6-gritty-realism/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-7-heart-humor.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-7-heart-humor/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-8-international.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-8-international/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/100-best-teen-dramas/part-9-scifi-horror.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/100-best-teen-dramas/part-9-scifi-horror/",
+      "new_slug": "teen-drama-series-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-1-acoustic-classics.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-1-acoustic-classics/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-10-ultimate-performance-guide.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-10-ultimate-performance-guide/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-2-bollywood-romantics.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-2-bollywood-romantics/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-3-high-energy-crowd-pleasers.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-3-high-energy-crowd-pleasers/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-4-soulful-rb-and-jazz.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-4-soulful-rb-and-jazz/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-5-indie-and-alternative.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-5-indie-and-alternative/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-6-modern-pop-sensations.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-6-modern-pop-sensations/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-7-throwback-90s-00s.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-7-throwback-90s-00s/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-8-rock-ballads.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-8-rock-ballads/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/impress-with-songs/part-9-duets-that-seal-the-deal.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/impress-with-songs/part-9-duets-that-seal-the-deal/",
+      "new_slug": "songs-to-sing-for-someone-guide",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/index.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-1-hollywood-classics.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-1-hollywood-classics/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-10-resources-hope.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-10-resources-hope/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-2-modern-hollywood.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-2-modern-hollywood/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-3-bollywood-indian.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-3-bollywood-indian/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-4-asian-cinema.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-4-asian-cinema/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-5-web-series.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-5-web-series/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-6-documentaries.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-6-documentaries/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-7-teen-coming-of-age.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-7-teen-coming-of-age/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-8-controversy.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-8-controversy/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    },
+    {
+      "old_path": "oriz-site/content/blog/suicide-in-cinema/part-9-complete-filmography.mdx",
+      "old_url_guess": "https://blog.oriz.in/blog/suicide-in-cinema/part-9-complete-filmography/",
+      "new_slug": "suicide-in-films-and-series-watch-safely",
+      "status": "merged"
+    }
+  ]
+}
