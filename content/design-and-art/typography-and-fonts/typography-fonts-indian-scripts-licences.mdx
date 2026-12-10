@@ -1,0 +1,192 @@
+---
+title: "Typography and fonts in India: Indian scripts, licences and free fonts"
+description: "A practical guide to fonts for Indian designers and small businesses: Unicode vs legacy fonts such as Kruti Dev, script support for Devanagari, Tamil, Bengali and others, pairing Latin and Indian fonts, the rupee sign, what the SIL Open Font License allows, commercial font licences, and how typefaces are protected in India compared with the US, UK and EU."
+slug: typography-fonts-indian-scripts-licences
+hub: leisure
+category: design-and-art
+subcategory: typography-and-fonts
+tags: [typography, fonts, indian-scripts, devanagari, unicode, open-font-license, font-licensing, rupee-sign, india-vs-world]
+type: supporting
+tldr: "Use Unicode fonts for every Indian language. Old legacy fonts such as Kruti Dev only look right on the machine that has them, cannot be searched and break screen readers. Many good Unicode fonts for Indian scripts are released under the SIL Open Font License, which lets you use, embed, modify and share them for free, including in commercial work, but not sell the font by itself. Check that a font supports every conjunct and vowel sign you need, and pair Indian and Latin fonts with similar weight and x-height. The rupee sign is Unicode U+20B9. A typeface can be registered as a design in India, and font files are software under their licence."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://openfontlicense.org/
+  - https://openfontlicense.org/ofl-faq/
+  - https://www.unicode.org/charts/
+  - https://www.unicode.org/charts/PDF/U20A0.pdf
+  - https://ipindia.gov.in/the-designs-act-2000
+  - https://www.wipo.int/edocs/mdocs/mdocs/en/sct_36/sct_36_2_rev_2.pdf
+  - https://fonts.google.com/
+---
+
+<Callout type="note" title="About this post">
+Licence terms and standards were checked on 11 December 2026 against the SIL Open Font License site, Unicode and IP India. This is general information, not legal advice; read the actual licence file that comes with any font before using it commercially. This post is part of the [design and digital art guide](/blog/design-and-digital-art-india-complete-guide/).
+</Callout>
+
+## In short
+
+- **Unicode, always.** Legacy fonts that map Hindi letters to English keys cause broken text, failed searches and unreadable PDFs.
+- **Check script support.** A font that "supports Devanagari" may still lack conjuncts, Vedic marks or Marathi and Nepali forms.
+- **OFL fonts are free for commercial use.** You can use, embed and modify them; you cannot sell the font file on its own [VERIFIED, openfontlicense.org].
+- **"Free for personal use" is not free for business.**
+- **Pair carefully.** Match weight, x-height and mood between Latin and Indian fonts.
+- **The rupee sign ₹ is U+20B9** in Unicode [VERIFIED, Unicode charts]. Use a font that includes it.
+
+## Why Unicode matters
+
+Indian scripts are complex. In Devanagari, for example, consonants join into conjuncts (such as क्ष or त्र), vowel signs attach before, after, above or below a consonant, and the visible order of shapes is not the same as the order in which letters are typed. Unicode stores the letters in logical order, and a **shaping engine** in the operating system or app arranges them correctly using rules in the font.
+
+Legacy fonts skip all this. They put Indian-looking shapes on the codes for English letters. Typing "d" might show "क". The result:
+
+| Problem | Legacy font | Unicode font |
+| --- | --- | --- |
+| Opens correctly on another computer | Only if that font is installed | Yes, with any font that supports the script |
+| Searchable in PDFs and websites | No | Yes |
+| Read aloud by screen readers | No, reads gibberish | Yes |
+| Copied into WhatsApp or email | Turns to English letters | Stays correct |
+| Indexed by search engines | No | Yes |
+
+Many government offices and older print shops still use legacy fonts such as Kruti Dev for Hindi. Converter tools exist to turn legacy text into Unicode. Convert before you reuse old files.
+
+## Scripts and languages
+
+The Eighth Schedule of the Constitution lists 22 languages, and India uses many scripts. Unicode encodes all the major ones [VERIFIED, Unicode charts].
+
+| Script | Main languages | Notes for designers |
+| --- | --- | --- |
+| Devanagari | Hindi, Marathi, Nepali, Sanskrit, Konkani, Bodo, Dogri, Maithili | Headline bar (shirorekha); Marathi uses some different letter forms |
+| Bengali-Assamese | Bengali, Assamese, Manipuri (also Meitei script) | Assamese has two extra letters |
+| Gurmukhi | Punjabi | Simpler conjunct system |
+| Gujarati | Gujarati | No headline bar |
+| Odia | Odia | Rounded tops |
+| Tamil | Tamil | Few conjuncts; long words, wide text |
+| Telugu | Telugu | Rounded shapes; many below-base forms |
+| Kannada | Kannada | Similar structure to Telugu |
+| Malayalam | Malayalam | Traditional and reformed orthography differ |
+| Ol Chiki | Santali | Needs a dedicated font |
+| Perso-Arabic | Urdu, Kashmiri, Sindhi | Right to left; Nastaliq style is preferred for Urdu |
+
+### Testing a font
+
+Before choosing a font for a project, type a test paragraph that includes:
+
+- The language's common conjuncts.
+- Every vowel sign on several consonants.
+- Numbers in both Indian digits and Western digits, if you use both.
+- Punctuation, quotation marks and the rupee sign.
+- Your client's name and place names, which often use rare combinations.
+
+If anything shows as a dotted circle or a separate floating mark, the font or app is not shaping correctly.
+
+## Pairing Latin and Indian fonts
+
+Most Indian designs mix English and an Indian language. The two must look like one family.
+
+| Match this | Why |
+| --- | --- |
+| Visual weight | A heavy Hindi font beside a thin English font looks unbalanced |
+| x-height and headline height | Devanagari often needs to be set slightly larger to look the same size |
+| Style | Pair a geometric Latin font with a geometric Indian one; a humanist with a humanist |
+| Line height | Indian scripts with marks above and below need more line height than Latin text |
+
+Many type foundries now publish **multi-script families** designed together, which solves most pairing problems. Several are open-source under the OFL and available on Google Fonts and from the Noto project [LIKELY, fonts.google.com].
+
+### Setting Indian text well
+
+1. **Line height:** use about 1.5 to 1.8 for body text in scripts with deep vowel marks.
+2. **Avoid fake bold and italic.** Most Indian scripts have no italic tradition. Use weight changes instead.
+3. **Never stretch or squeeze** Indian letters to fit a line.
+4. **Do not use letter-spacing** on Devanagari, Bengali or Gurmukhi; it breaks the headline bar.
+5. **Justify with care.** Tamil and Malayalam words can be long; ragged-right is usually safer.
+
+## Font licences
+
+A font file is software. Its licence decides what you can do.
+
+### The SIL Open Font License (OFL)
+
+The OFL is the most common licence for free, open fonts. In plain words [VERIFIED, OFL and FAQ]:
+
+| You may | You may not |
+| --- | --- |
+| Use the font for any purpose, including commercial work | Sell the font file by itself |
+| Embed it in documents, apps and websites | Use the font's Reserved Font Name for a modified version |
+| Modify it and share your version | Release a modified version under a different licence |
+| Bundle it with software, even software you sell | |
+
+So you can design a paid logo, a product package, a book or a website with an OFL font, without paying.
+
+### Other licence types
+
+| Licence | What to check |
+| --- | --- |
+| Commercial desktop licence | Number of users or computers; whether logos and products are allowed |
+| Webfont licence | Page views, domains, self-hosting rules |
+| App or e-book embedding | Often a separate, higher-priced licence |
+| "Free for personal use" | No business, client or monetised use at all |
+| Fonts bundled with Windows or macOS | Use in documents and images is usually fine; redistributing the font file is not |
+
+<Callout type="warning" title="Do not trust 'free font' sites blindly">
+Many download sites re-upload fonts without the original licence, or list commercial fonts as free. Download fonts from the designer, the foundry or a reputable library, and keep the licence file with your project.
+</Callout>
+
+## The rupee sign
+
+The Indian rupee sign **₹** was adopted in 2010 and has the Unicode code point **U+20B9** [VERIFIED, Unicode Currency Symbols chart]. Most modern fonts include it.
+
+- On Windows with an English (India) keyboard, press **Ctrl + Alt + 4** or **AltGr + 4** [LIKELY].
+- On phones, it is usually on the currency key of the number keyboard.
+- Do not use "Rs." in a design if the font has ₹, except where a style guide asks for it.
+- For money tables, use Indian digit grouping: ₹1,50,000 rather than ₹150,000.
+
+## Who owns a typeface
+
+| Item | Protection in India | Notes |
+| --- | --- | --- |
+| The design of letter shapes | Can be registered as a design under the Designs Act, 2000, Locarno class 18-03, if new and original [LIKELY, WIPO SCT documents] | Registration is needed; protection is not automatic |
+| The font file (software) | Generally treated as a computer program, a literary work under copyright, and governed by its licence [LIKELY] | Copying the file without a licence is infringement |
+| A logo made with a font | Trade mark for the logo; the font licence must allow logo use | Check the licence before designing a logo |
+
+## India and the world
+
+| Topic | India | United States | United Kingdom | European Union |
+| --- | --- | --- | --- | --- |
+| Typeface shapes | Registrable design [LIKELY] | Not copyrightable; design patents possible | Protected as artistic works in some cases | Protected as designs |
+| Font software | Copyright as a program, plus licence [LIKELY] | Copyright as software | Copyright | Copyright |
+| Main open licence | OFL widely used | OFL | OFL | OFL |
+
+## Questions people ask
+
+### Can I use Google Fonts in a paid client logo?
+
+Most fonts on Google Fonts are under the OFL or the Apache licence, which allow commercial use including logos. Check the licence for the specific font on its page.
+
+### Why does my Hindi text break in Canva or Photoshop?
+
+The app may not be using a proper shaping engine for that script, or the font lacks the needed rules. Turn on complex script or world-ready layout options where available, use a well-made Unicode font, and test.
+
+### Should government forms use Unicode?
+
+Yes. Unicode text is searchable, accessible to screen readers and works across devices. Many government guidelines now ask for Unicode [LIKELY].
+
+## Related posts
+
+- [Design and digital art in India: the complete guide](/blog/design-and-digital-art-india-complete-guide/), the pillar for this category.
+- [Graphic design tools compared: Figma, Penpot, Inkscape, Canva and more](/blog/graphic-design-tools-figma-penpot-inkscape-canva/)
+- [Print and posters in India: ISO paper sizes, bleed and QR codes](/blog/print-and-posters-iso-sizes-bleed-india/)
+- [Design rights in India: logos, designs and AI art](/blog/design-rights-india-logos-ai-art/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. SIL, Open Font License 1.1 and OFL FAQ.
+2. Unicode Consortium, code charts for South Asian scripts and Currency Symbols (U+20A0 to U+20CF).
+3. IP India, The Designs Act, 2000.
+4. WIPO Standing Committee on Trademarks, Industrial Designs and Geographical Indications, survey of GUI, icon and typeface designs.
+5. Google Fonts, font licence pages.

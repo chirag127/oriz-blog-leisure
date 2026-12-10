@@ -1,0 +1,368 @@
+---
+title: "Design and digital art in India: the complete guide to colour, type, tools, print, charts and rights"
+description: "A complete guide to graphic design and digital art for hobbyists, students and small businesses in India: the design basics that matter most, colour and contrast, typography and Indian script fonts, free and paid tools compared, digital drawing tablets and Krita, print sizes and briefing a press, charts and maps that tell the truth, who owns a design, and how India compares with the US, UK and EU."
+slug: design-and-digital-art-india-complete-guide
+hub: leisure
+category: design-and-art
+subcategory: graphic-design-tools
+tags: [graphic-design, digital-art, typography, colour, print, information-design, design-tools, design-rights, india-vs-world]
+type: pillar
+tldr: "Good design is mostly hierarchy, spacing, alignment, contrast and restraint, and you can learn those with free tools. Pick one vector tool (Figma, Penpot or Inkscape), one raster or painting tool (GIMP or Krita) and stick with them for a few months. Use high contrast (WCAG 2.2 asks for 4.5:1 for normal text), at most two typefaces, and fonts whose licence lets you use them; OFL fonts such as many on Google Fonts are free for commercial work. Indian scripts need Unicode fonts, not old legacy fonts. For print, design at the final size with 3 mm bleed and get a proof. Charts should start bars at zero and never rely on colour alone. Maps of India must show the official boundary. Copyright protects original artwork automatically; logos are protected through trade marks and product shapes through the Designs Act."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum
+  - https://openfontlicense.org/
+  - https://www.unicode.org/charts/
+  - https://www.iso.org/standard/36631.html
+  - https://ipindia.gov.in/the-designs-act-2000
+  - https://www.copyright.gov.in/Documents/handbook.html
+  - https://penpot.app/
+  - https://inkscape.org/
+  - https://krita.org/
+  - https://surveyofindia.gov.in/
+---
+
+<Callout type="note" title="How this guide was checked">
+Standards, licences and laws on this page were checked on 11 December 2026 against the W3C, the SIL Open Font License site, Unicode, ISO, IP India, the Copyright Office and the Survey of India. Tool details change often; check each tool's site for current plans. Nothing here is sponsored, and there are no affiliate links.
+</Callout>
+
+## In short
+
+- **Design is a set of habits, not a gift.** Hierarchy, alignment, spacing, contrast and restraint explain most of the difference between amateur and professional work.
+- **Free tools are enough.** Figma's free plan, Penpot, Inkscape, GIMP, Krita and Scribus cover almost every hobby and small-business job.
+- **Colour:** start with one main colour, one accent and neutrals. Check text contrast: WCAG 2.2 level AA asks for **4.5:1** for normal text [VERIFIED, W3C].
+- **Type:** use one or two typefaces, check the licence, and use Unicode fonts for Hindi, Tamil, Bengali and other Indian scripts.
+- **Print:** design at the final size, add **3 mm bleed**, keep text inside a safe margin, and always get a proof.
+- **Charts:** bars start at zero, label directly, and never use colour as the only signal.
+- **Maps of India** in published work should follow the official Survey of India boundary.
+- **Rights:** original artwork is protected by copyright as soon as you make it. Logos rely on trade marks; product shapes rely on design registration.
+
+This is the pillar guide for design and digital art in this hub. Each part links to a deeper post.
+
+## Words you will see on this page
+
+| Term | What it means |
+| --- | --- |
+| Vector | Graphics made of paths and shapes. They scale to any size without blur. Logos, icons, illustrations. |
+| Raster | Graphics made of pixels. Photos and paintings. They blur if enlarged too much. |
+| Hierarchy | The order in which the eye reads a layout: the most important thing first. |
+| Kerning and tracking | Space between pairs of letters, and across a whole word or line. |
+| Leading (line height) | Vertical space between lines of text. |
+| Bleed | Extra artwork beyond the trim edge, so cutting does not leave white slivers. |
+| DPI or PPI | Dots or pixels per inch. 300 at final size is the usual target for print. |
+| Unicode | The global standard that gives every character, in every script, one code. |
+| OFL | SIL Open Font License, a free licence used by many open fonts. |
+| WCAG | Web Content Accessibility Guidelines from the W3C. |
+
+## Part 1: the basics that make the biggest difference
+
+Most beginner designs fail for the same five reasons. Fix these and your work improves overnight.
+
+| Principle | Beginner mistake | Fix |
+| --- | --- | --- |
+| Hierarchy | Everything is the same size and weight | Make one thing clearly the biggest; make secondary text smaller and lighter |
+| Alignment | Items placed by eye | Use a grid or align to shared edges |
+| Spacing | Elements cramped together | Leave generous margins; group related items, separate unrelated ones |
+| Contrast | Light grey text, yellow on white | Dark text on light backgrounds, checked with a contrast tool |
+| Restraint | Five fonts, ten colours, shadows on everything | Two fonts, a small palette, effects only with a purpose |
+
+```mermaid
+flowchart LR
+  A[Message: what must the reader do or know?] --> B[Hierarchy: biggest first]
+  B --> C[Grid and alignment]
+  C --> D[Spacing and grouping]
+  D --> E[Colour and contrast check]
+  E --> F[Type check: two fonts at most]
+  F --> G[Test on a phone and on paper]
+```
+
+### The "squint test"
+
+Step back and squint at your design. The shapes that still stand out are what the reader sees first. If that is not the headline or the call to action, change the sizes and weights until it is.
+
+### Design for the phone first
+
+In India, most people will see your poster, menu or invite on a phone, often forwarded on WhatsApp. Text that is readable on an A3 print can be unreadable as a compressed 1080-pixel image. Check every design at phone size before you finish it.
+
+## Part 2: colour and contrast
+
+Colour gets more attention than it deserves, and contrast gets less.
+
+- Build a small palette: one main colour, one accent, four to eight neutrals and a few status colours.
+- Make lighter and darker steps in a perceptual space such as **OKLCH**, so steps look even.
+- Check contrast. WCAG 2.2 level AA asks for **4.5:1** for normal text and **3:1** for large text and UI parts [VERIFIED, W3C].
+- Do not use colour as the only way to show meaning. Add labels, icons or patterns.
+- Screens are RGB; presses are CMYK. Bright screen colours often print duller.
+
+<ToolLink app="design" tool="contrast" label="Check the contrast ratio of your text and background" />
+
+Our deeper post [Colour for designers and artists: colour spaces, palettes, contrast and print](/blog/colour-basics-designers-india/) covers palettes, OKLCH, colour vision deficiency and briefing a press.
+
+## Part 3: typography and fonts
+
+Type is most of what people read. Good type is invisible; bad type makes good content hard work.
+
+### Simple rules that work
+
+1. **Two typefaces at most:** one for headings, one for body text, or one family in several weights.
+2. **Body text size:** about 16 px on screens and 9 to 11 pt in print, depending on the font.
+3. **Line length:** about 45 to 75 characters per line for easy reading.
+4. **Line height:** about 1.4 to 1.6 times the font size for body text.
+5. **Use real bold and italic weights,** not fake ones made by the software.
+6. **Left-align body text** in most cases. Centred text suits short headings and invitations only.
+
+### Licences matter
+
+A font is software, and its licence decides what you can do with it.
+
+| Licence type | Typical terms | Example |
+| --- | --- | --- |
+| SIL Open Font License (OFL) | Free to use, embed, modify and redistribute; you cannot sell the font on its own [VERIFIED, openfontlicense.org] | Many fonts on Google Fonts |
+| Commercial desktop licence | Use on a set number of computers for print and images | Most retail fonts |
+| Webfont licence | Separate licence for using the font on a website | Often priced by page views |
+| "Free for personal use" | No commercial use | Common on free font sites; risky for business work |
+
+### Indian scripts
+
+India's Constitution lists 22 scheduled languages, written in many scripts: Devanagari, Bengali-Assamese, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Ol Chiki, Perso-Arabic and others. Unicode encodes these scripts so text can be typed, searched, copied and read aloud [VERIFIED, Unicode].
+
+The most common problem in Indian design work is **legacy fonts**: older non-Unicode fonts that map Indian letters onto English keyboard codes. Text typed in them looks right in one file but turns to gibberish elsewhere, cannot be searched and breaks screen readers. Use Unicode fonts with proper shaping support, and convert old files.
+
+Our deeper post [Typography and fonts in India: Indian scripts, licences and free fonts](/blog/typography-fonts-indian-scripts-licences/) explains script support, the rupee sign, OFL in detail and how to pair Latin and Indian fonts.
+
+## Part 4: choosing tools
+
+You do not need expensive software. You need one tool per kind of work, used often enough to become fluent.
+
+| Job | Free and open source | Free tier of a commercial tool | Notes |
+| --- | --- | --- | --- |
+| Logos, icons, vector illustration | Inkscape | Figma (Starter plan) | Inkscape works fully offline |
+| UI design and prototypes | Penpot | Figma | Penpot can be self-hosted |
+| Quick social posts and invites | Penpot templates, Inkscape | Canva free | Canva is fastest for templates |
+| Photo editing | GIMP, darktable, RawTherapee | Photopea (browser) | See our [RAW editing post](/blog/free-raw-photo-editing-darktable-rawtherapee/) |
+| Digital painting | Krita | Various tablet apps | Krita is built for painting |
+| Multi-page print layout | Scribus | Affinity (free since late 2025 [LIKELY]) | Use for books, menus, magazines |
+
+Our deeper post [Graphic design tools compared: Figma, Penpot, Inkscape, Canva and more](/blog/graphic-design-tools-figma-penpot-inkscape-canva/) compares them on cost, offline use, file formats, Indian script support and learning curve.
+
+### Hardware
+
+- **A decent monitor** matters more than a fast computer. An IPS panel that covers most of sRGB is enough for hobby work.
+- **A mouse is fine** for vector and layout work. For drawing and painting, a pen tablet helps a great deal.
+- **Calibration:** if you print often or sell prints, a hardware colour calibrator pays for itself. Otherwise, turn off "vivid" modes and set brightness to a moderate level.
+
+## Part 5: digital art and illustration
+
+Digital painting has become one of the most popular creative hobbies. You can start with a phone stylus or a small pen tablet.
+
+| Device | How it works | Good for | Trade-off |
+| --- | --- | --- | --- |
+| Pen tablet (no screen) | Draw on a pad, look at the monitor | Low cost; good ergonomics | Takes a week or two to get used to |
+| Pen display | Draw directly on a screen | Natural feel | Costs more; needs desk space |
+| Tablet with stylus | Portable, all-in-one | Sketching anywhere | Paid apps on some platforms; smaller screen |
+| Phone with stylus | Already owned | Quick sketches | Small canvas |
+
+Free software such as **Krita** offers brushes, layers, animation and colour management on Windows, macOS and Linux [VERIFIED, krita.org]. Its brush engine is designed for painting rather than photo editing.
+
+Habits that help:
+
+1. **Draw from observation** every day, even for ten minutes. Digital tools do not replace seeing.
+2. **Work at a large canvas size,** such as 3000 pixels or more on the long side, so you can print later.
+3. **Use layers sparingly** at first: sketch, lines, flat colour, shading.
+4. **Save often and keep backups.** A crash or a failed drive can destroy weeks of work.
+5. **Learn traditional basics too.** See our post on [painting and drawing materials for beginners](/blog/painting-and-drawing-materials-beginners-india/).
+
+### AI image tools
+
+Image generators can help with mood boards and ideas, but they raise copyright, credit and honesty questions. In India, the law on who owns AI-generated images is not settled. Our post [Design rights in India: logos, designs and AI art](/blog/design-rights-india-logos-ai-art/) explains the current position. If you use AI in client work, say so and agree terms in writing.
+
+## Part 6: print and posters
+
+Print is where screen designers make costly mistakes.
+
+| Check | Why |
+| --- | --- |
+| Design at the final size | Scaling up later blurs images and changes text sizes |
+| 300 PPI images at final size | Lower resolution prints soft |
+| 3 mm bleed, safe margin inside the trim | Cutting is never perfect |
+| Fonts embedded or outlined | Avoids missing-font surprises at the press |
+| CMYK conversion with the press's profile | Avoids colour shifts |
+| A physical proof | The only real test |
+
+India uses **ISO 216** paper sizes: A4 is 210 × 297 mm, A3 is 297 × 420 mm [VERIFIED, ISO 216]. Wedding cards, menus and visiting cards often use custom sizes, so always ask the press.
+
+Our deeper post [Print and posters in India: ISO paper sizes, bleed, QR codes and briefing a press](/blog/print-and-posters-iso-sizes-bleed-india/) gives full size tables, file settings and a press checklist.
+
+## Part 7: information design: charts, diagrams and maps
+
+Charts persuade, so they must be honest.
+
+| Rule | Why |
+| --- | --- |
+| Bar charts start at zero | A bar's length is the value; cutting the axis exaggerates differences |
+| Label lines and bars directly | Readers should not hunt in a legend |
+| Use colour-blind-safe palettes, and shapes or labels too | Colour vision deficiency is common |
+| Show the source and date | So readers can check |
+| Write numbers the way readers expect | In India, lakh and crore, such as ₹1,50,000 |
+| Avoid 3D and pie charts with many slices | Hard to read accurately |
+
+### Maps of India
+
+Maps that show India's external boundary differently from the official Survey of India boundary can attract legal action under Indian law [LIKELY, Criminal Law (Amendment) Act, 1961]. Indian newspapers, textbooks and many apps use the official boundary. For any published map, use the Survey of India's boundary or a dataset that follows it, and say so in the caption.
+
+Our deeper post [Information design: honest charts, diagrams and maps for Indian readers](/blog/information-design-charts-diagrams-india/) covers chart choice, palettes, lakh-crore formatting and map rules.
+
+## Part 8: who owns a design
+
+| What you made | Main protection in India | How you get it |
+| --- | --- | --- |
+| An illustration, painting, photo or poster | Copyright, as an artistic work | Automatically on creation; optional registration with the Copyright Office [VERIFIED, Copyright Office handbook] |
+| A logo used for a business | Trade mark (and copyright in the artwork) | Trade mark registration with IP India |
+| The shape or pattern of a product | Registered design under the Designs Act, 2000 | Registration with IP India; must be new [VERIFIED, IP India] |
+| A typeface | Possibly a registered design (Locarno class 18-03); font software as a computer program [LIKELY] | Design registration; software licence terms |
+
+### Client work
+
+Under the Copyright Act, 1957, the author is usually the first owner, but works made by an employee in the course of employment generally belong to the employer, and specific rules apply to commissioned photographs, paintings and portraits [VERIFIED, Copyright Act section 17]. For freelance design work, a written assignment under section 19 is the safest way to transfer rights, and it should name the rights, duration and territory [VERIFIED, section 19]. Without one, the designer may keep the copyright even after being paid.
+
+Our deeper post [Design rights in India: logos, designs and AI art](/blog/design-rights-india-logos-ai-art/) goes into detail.
+
+## Part 9: common projects, done well
+
+Most hobby and small-business design in India falls into a few kinds of project. Each has its own traps.
+
+| Project | Main trap | What works |
+| --- | --- | --- |
+| Wedding and festival invitations | Too many fonts, ornaments and colours; tiny text for dates and venue | One display font for names, one readable font for details; date, time, venue and map QR as the clearest block |
+| Shop and restaurant menus | Prices hard to scan; dish names in decorative fonts | Dish names left, prices right-aligned in one column; group by section; test under dim restaurant light |
+| Social media posts | Text too small after WhatsApp and Instagram compression | Fewer words, large type, high contrast; check at phone size |
+| School and society notices | Everything in capitals and bold | Plain headline, short paragraphs, the action and deadline in a box |
+| Logos for a small business | Copying a big brand's style, or a detailed drawing that fails at small sizes | A simple mark that works in one colour and at 16 pixels; test on a rubber stamp and a signboard |
+| Event posters | Headline, date and venue compete for attention | One headline, then date and venue, then everything else smaller |
+| Bilingual notices (English plus an Indian language) | Two scripts at mismatched sizes and weights | A matched multi-script font family, with each language in its own block |
+
+### A small-business logo, step by step
+
+1. **Ask what the business does and who its customers are.** A neighbourhood bakery and a software firm need different logos.
+2. **Sketch on paper first.** Twenty rough thumbnails beat two polished computer drafts.
+3. **Design in black and white.** If the mark works without colour, colour will only help.
+4. **Test small and large:** a WhatsApp profile picture, a visiting card, a shop board.
+5. **Check it is not too close to an existing registered mark.** IP India's public trade mark search lets anyone search registered marks [LIKELY, IP India].
+6. **Deliver properly:** SVG and PDF masters, PNG files in several sizes, a one-colour version, and a short note on colours and fonts.
+
+## Part 10: working with clients in India
+
+Many hobbyists get their first paid work from family, friends and local shops. A little structure protects both sides.
+
+### The brief
+
+Before you start, write down in a message or email:
+
+- What the design is for, and where it will be used (print, phone, signboard).
+- Sizes, languages and deadlines.
+- What the client will supply: text, photos, logo files.
+- How many rounds of changes are included.
+- The price, and when it is paid.
+
+### Pricing and payment
+
+- **Quote per project, not per hour,** for small jobs. Clients understand a fixed price better.
+- **Take an advance,** often a third to a half, for new clients.
+- **Charge for extra rounds** beyond those agreed. Unlimited changes is the most common way small design jobs lose money.
+- **Keep records** of every payment for income tax. If your turnover grows, GST rules on services may apply; our sister [Business hub](/blog/business/) owns those rules.
+
+### Who owns the work
+
+Under the Copyright Act, 1957, a freelance designer usually owns the copyright in what they create unless it is assigned in writing [VERIFIED, sections 17 and 19]. For logos and brand work, the client needs full ownership to register a trade mark. Put a simple written assignment in your invoice or a short agreement, naming the work, the rights transferred and that the assignment takes effect on full payment.
+
+### Credit and portfolio use
+
+Agree in writing that you can show the work in your portfolio, unless the client needs it kept private.
+
+## Part 11: learning path and building a portfolio
+
+```mermaid
+flowchart TD
+  A[Month 1: basics: hierarchy, grids, type] --> B[Month 2: one vector tool, recreate 10 real designs]
+  B --> C[Month 3: colour and contrast; redesign a local menu or poster]
+  C --> D[Month 4: print project with a real press]
+  D --> E[Month 5: a chart or infographic from public data]
+  E --> F[Month 6: portfolio of 6 to 10 pieces with the problem, process and result]
+```
+
+- **Recreate before you invent.** Copy real posters and screens for practice (never publish or sell the copies). You learn spacing and type faster this way.
+- **Redesign real things around you:** a clinic notice, a school circular, a restaurant menu. These are the projects clients understand.
+- **Show the process,** not just the final image. Clients and employers want to see how you think.
+- **Accessibility is a skill.** Mention contrast checks, readable type sizes and alt text in your case studies.
+
+## Part 12: India and the world
+
+| Topic | India | United States | United Kingdom | European Union |
+| --- | --- | --- | --- | --- |
+| Paper sizes | ISO 216 (A4) [VERIFIED] | US Letter and Tabloid | ISO 216 | ISO 216 |
+| Copyright in artwork | Automatic; registration optional | Automatic; registration needed before suing for US works | Automatic; no registration system | Automatic |
+| Product design protection | Designs Act, 2000: registration, 10 years plus 5 [LIKELY] | Design patents, 15 years | Registered designs plus unregistered design right | Registered and unregistered Community designs |
+| Typeface protection | Design registration possible [LIKELY] | Typeface shapes not copyrightable; font software is | Some protection for typefaces as artistic works | Protected as designs |
+| Web accessibility law | RPwD Act, 2016 and government guidelines | ADA case law, Section 508 for federal sites | Equality Act; public sector accessibility rules | European Accessibility Act from June 2025 |
+
+[LIKELY: foreign rows summarise official sources; check each country's IP office.]
+
+## A simple checklist before you publish or print
+
+- [ ] The most important message is clearly the biggest thing on the page.
+- [ ] Everything lines up on a grid or shared edges.
+- [ ] Body text passes 4.5:1 contrast.
+- [ ] I used two typefaces at most, both licensed for this use.
+- [ ] Indian-language text is in a Unicode font.
+- [ ] Colour is never the only way to tell things apart.
+- [ ] The design reads well at phone size.
+- [ ] For print: final size, 300 PPI images, 3 mm bleed, fonts embedded, proof approved.
+- [ ] I have the rights to every image, font and icon I used.
+
+## Questions people ask
+
+### Do I need a paid tool to work as a designer?
+
+No. Many professionals use Figma's free tier, Penpot or Inkscape for client work. Employers and clients care about the result. Learn one tool deeply, and pick up others as jobs require.
+
+### Is Canva "real" design?
+
+Canva is a fast tool for templates and social posts. The same design rules apply. If you use templates in client work, check the licence of every element, and tell the client.
+
+### Can I use any font from the internet?
+
+No. Check the licence. OFL fonts are free for commercial use. Many "free" fonts are free only for personal use.
+
+### Can I use a photo I found on Google?
+
+Usually not. Most images online are protected by copyright. Use your own photos, licensed stock, or images with clear open licences, and credit them as required.
+
+## Deeper posts in this guide
+
+- [Colour for designers and artists: colour spaces, palettes, contrast and print](/blog/colour-basics-designers-india/)
+- [Typography and fonts in India: Indian scripts, licences and free fonts](/blog/typography-fonts-indian-scripts-licences/)
+- [Graphic design tools compared: Figma, Penpot, Inkscape, Canva and more](/blog/graphic-design-tools-figma-penpot-inkscape-canva/)
+- [Print and posters in India: ISO paper sizes, bleed, QR codes and briefing a press](/blog/print-and-posters-iso-sizes-bleed-india/)
+- [Information design: honest charts, diagrams and maps for Indian readers](/blog/information-design-charts-diagrams-india/)
+- [Design rights in India: logos, designs and AI art](/blog/design-rights-india-logos-ai-art/)
+- [Painting and drawing materials for beginners in India](/blog/painting-and-drawing-materials-beginners-india/)
+
+More design posts are listed at [/blog/leisure/design-and-art/](/blog/leisure/design-and-art/).
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. W3C, Understanding WCAG 2.2 Success Criterion 1.4.3, Contrast (Minimum).
+2. SIL, Open Font License and FAQ.
+3. Unicode Consortium, code charts for South Asian scripts.
+4. ISO 216, writing paper and certain classes of printed matter: trimmed sizes.
+5. IP India, The Designs Act, 2000.
+6. Copyright Office of India, Handbook of Copyright Law; Copyright Act, 1957, sections 17 and 19.
+7. Penpot, Inkscape and Krita project sites.
+8. Survey of India.

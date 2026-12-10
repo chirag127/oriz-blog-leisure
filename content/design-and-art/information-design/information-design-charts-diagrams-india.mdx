@@ -1,0 +1,225 @@
+---
+title: "Information design: honest charts, diagrams and maps for Indian readers"
+description: "How to make charts, infographics, diagrams and maps that are clear and honest: choosing the right chart, starting bars at zero, direct labels, colour-blind-safe palettes such as Okabe-Ito, writing numbers in lakh and crore, accessible charts with alt text, flowcharts and diagrams, and the legal rules on showing India's map."
+slug: information-design-charts-diagrams-india
+hub: leisure
+category: design-and-art
+subcategory: information-design
+tags: [information-design, data-visualisation, charts, infographics, colour-blind-safe, lakh-crore, maps-of-india, accessibility, india-vs-world]
+type: supporting
+tldr: "Pick the chart for the question: bars to compare, lines for change over time, scatter for relationships, a table when readers need exact values. Start bar charts at zero, label bars and lines directly, sort bars by value, and show the source and date. Use a colour-blind-safe palette such as Okabe-Ito and add shapes or labels so colour is never the only signal. Write Indian numbers in lakh and crore with Indian digit grouping, such as Rs 1,50,000, or say which system you use. Give every chart a text summary or alt text. Any published map of India should follow the official Survey of India boundary."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: false
+sensitive: false
+sources:
+  - https://www.w3.org/WAI/tutorials/images/complex/
+  - https://www.w3.org/WAI/WCAG22/Understanding/use-of-color
+  - https://jfly.uni-koeln.de/color/
+  - https://surveyofindia.gov.in/
+  - https://dst.gov.in/sites/default/files/Final%20Approved%20Guidelines%20on%20Geospatial%20Data.pdf
+  - https://www.indiacode.nic.in/handle/123456789/1475
+  - https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
+---
+
+<Callout type="note" title="About this post">
+Accessibility guidance follows the W3C, and map rules were checked on 11 December 2026 against Survey of India and Department of Science and Technology material. The map section is general information, not legal advice. This post is part of the [design and digital art guide](/blog/design-and-digital-art-india-complete-guide/).
+</Callout>
+
+## In short
+
+- **Start with the question,** then choose the chart.
+- **Bars start at zero.** Lines can start elsewhere if you say so.
+- **Label directly** and drop legends where you can.
+- **Sort bars** by value unless the order means something (like months).
+- **Colour-blind-safe palettes,** plus shapes or labels. WCAG says colour must not be the only way to convey information [VERIFIED, W3C 1.4.1].
+- **Lakh and crore** for Indian readers, with clear units.
+- **Text alternatives:** a one-sentence takeaway and alt text for every chart [VERIFIED, W3C complex images tutorial].
+- **Maps of India** should use the official boundary.
+
+## Choose the chart for the question
+
+| Question | Best chart | Avoid |
+| --- | --- | --- |
+| Which is bigger? | Bar chart (horizontal for long labels) | Pie with many slices |
+| How did it change over time? | Line chart | Bars for long time series |
+| What share of the whole? | Stacked bar, or a pie with 2 to 4 slices | 3D pies, donuts with 10 slices |
+| Are two things related? | Scatter plot | Two unrelated lines on two axes |
+| How is it spread out? | Histogram or box plot | Averages alone |
+| Where is it? | Map, if location matters; otherwise a sorted bar chart | Maps for data that is not about place |
+| What are the exact values? | A table | A chart with every value printed on it |
+
+```mermaid
+flowchart TD
+  A[What do I want readers to see?] --> B{Comparison?}
+  B -->|Yes| C[Sorted bar chart]
+  B -->|No| D{Change over time?}
+  D -->|Yes| E[Line chart]
+  D -->|No| F{Part of a whole?}
+  F -->|Yes| G[Stacked bar or simple pie]
+  F -->|No| H{Relationship?}
+  H -->|Yes| I[Scatter plot]
+  H -->|No| J[Table]
+```
+
+## Honest charts
+
+### Bars start at zero
+
+A bar's length shows its value. If the axis starts at 90, a value of 95 looks five times bigger than a value of 91. That misleads readers, even when the numbers printed on the chart are correct.
+
+Line charts are different: they show change, so a non-zero baseline can be fine, as long as the axis is clearly labelled.
+
+### Other common tricks to avoid
+
+| Trick | Why it misleads |
+| --- | --- |
+| Truncated bar axes | Exaggerates differences |
+| Two y-axes with different scales | Lets you make any two lines look related |
+| Cherry-picked start dates | Hides earlier trends |
+| Area or picture icons scaled by height | Doubling height quadruples area |
+| Mixing rupees from different years | Ignores inflation; say "nominal" or adjust |
+| Percentages without the base | "Doubled" from 1 to 2 is not news |
+
+### Label and source
+
+- Put the **title as a takeaway:** "Mobile is where most Indians play" says more than "Gaming platforms".
+- **Label bars and lines directly.** Legends make readers look back and forth.
+- **Show the source and date** under every chart.
+- **State units:** ₹ crore, millions, per cent, per 1,000 people.
+
+## Colour in charts
+
+About 1 in 12 men and 1 in 200 women of northern European descent have some colour vision deficiency, most often red-green [LIKELY, US National Eye Institute]. Rates differ by population, but the design rule is the same everywhere.
+
+| Do | Avoid |
+| --- | --- |
+| Use a tested palette such as Okabe-Ito | Red versus green as the only difference |
+| Add labels, markers or line styles | Many similar hues |
+| Use one colour to highlight, grey for the rest | Rainbow palettes for ordered data |
+| Use a single-hue light-to-dark scale for ordered values | Random colours for ordered categories |
+
+### The Okabe-Ito palette
+
+This eight-colour palette was designed to stay distinguishable for the common types of colour vision deficiency [VERIFIED, Okabe and Ito, jfly.uni-koeln.de].
+
+| Name | Hex |
+| --- | --- |
+| Black | #000000 |
+| Orange | #E69F00 |
+| Sky blue | #56B4E9 |
+| Bluish green | #009E73 |
+| Yellow | #F0E442 |
+| Blue | #0072B2 |
+| Vermillion | #D55E00 |
+| Reddish purple | #CC79A7 |
+
+Yellow is hard to see on white backgrounds; use it for fills, not thin lines or text. For more on colour, see [colour basics for designers](/blog/colour-basics-designers-india/).
+
+<ToolLink app="design" tool="contrast" label="Check that your chart colours have enough contrast" />
+
+## Writing numbers for Indian readers
+
+India groups digits differently: **1,00,000** (one lakh) and **1,00,00,000** (one crore), rather than 100,000 and 10,000,000.
+
+| Value | Indian style | International style |
+| --- | --- | --- |
+| 100,000 | 1 lakh, 1,00,000 | 100 thousand |
+| 1,000,000 | 10 lakh | 1 million |
+| 10,000,000 | 1 crore | 10 million |
+| 1,000,000,000 | 100 crore | 1 billion |
+
+Rules:
+
+1. **Pick one system per chart** and say which.
+2. **For Indian readers,** lakh and crore are usually clearer for rupee amounts.
+3. **For global comparisons,** millions and billions may be clearer; convert carefully.
+4. **On the web,** formatting with the en-IN locale produces Indian grouping automatically (for example, `Intl.NumberFormat('en-IN')`) [VERIFIED, MDN].
+
+## Accessible charts
+
+A chart is an image of data. People using screen readers, people with low vision and people on slow connections all need a text version.
+
+- **One-sentence takeaway** right above or below the chart.
+- **Alt text** that states the main finding, not "a bar chart".
+- **A data table** nearby, or linked, for complex charts [VERIFIED, W3C complex images tutorial].
+- **Large enough text:** axis labels at a readable size on phones.
+- **High contrast** for lines and labels.
+- **Avoid animation** that cannot be paused.
+
+## Diagrams and flowcharts
+
+Flowcharts explain processes: how to apply for something, how a decision is made, how a system works.
+
+| Do | Avoid |
+| --- | --- |
+| One direction of flow (top to bottom or left to right) | Arrows crossing everywhere |
+| Short labels, verb first ("Check the invoice") | Full paragraphs in boxes |
+| Diamonds or clear questions for decisions | Unlabelled branches |
+| 5 to 12 steps per diagram | Thirty boxes; split into two diagrams |
+
+Text-based diagram tools such as Mermaid let you write diagrams as code, which is easy to update and keep in version control. This site uses Mermaid for its flowcharts.
+
+## Maps of India
+
+Maps are powerful and politically sensitive.
+
+- **Use the official boundary.** The Survey of India publishes India's official political map. Publishing a map that shows India's external boundary differently can lead to prosecution under the Criminal Law (Amendment) Act, 1961, which punishes questioning the territorial integrity of India, including by maps [LIKELY, India Code].
+- **Geospatial data rules were liberalised** in 2021. The Department of Science and Technology's guidelines removed the need for prior approval for most geospatial data in India, with some restrictions for sensitive and high-accuracy data [LIKELY, DST guidelines].
+- **Caption your source,** for example "Boundary: Survey of India".
+- **Choropleth maps** (states shaded by value) mislead when large, sparsely populated areas dominate. Consider a sorted bar chart or a tile map with one square per state.
+- **Use per-person rates,** not raw totals, when states differ hugely in population.
+
+## A chart checklist
+
+- [ ] The title states the takeaway.
+- [ ] The chart type fits the question.
+- [ ] Bar axes start at zero.
+- [ ] Bars and lines are labelled directly.
+- [ ] Colour is not the only signal.
+- [ ] Units and number system are clear.
+- [ ] Source and date are shown.
+- [ ] There is a text summary and alt text.
+- [ ] Any map of India uses the official boundary.
+
+## India and the world
+
+| Topic | India | United States | United Kingdom | European Union |
+| --- | --- | --- | --- | --- |
+| Number grouping | Lakh and crore (1,00,000) | Thousands (100,000) | Thousands | Thousands, often with spaces or dots |
+| Official map rules | Survey of India boundary; legal risk for wrong external boundary [LIKELY] | No equivalent restriction | No equivalent restriction | No equivalent restriction |
+| Accessibility rules for public charts | RPwD Act and government web guidelines | Section 508 for federal sites | Public sector accessibility regulations | Web Accessibility Directive for public bodies |
+
+## Questions people ask
+
+### Are pie charts always bad?
+
+No. A pie with two to four slices showing parts of a clear whole works fine. Past that, use bars.
+
+### Should I show values on every bar?
+
+For a few bars, yes; it saves readers from reading the axis. For many bars, label only the important ones and keep the axis.
+
+### Can I use a world map from a foreign website in my Indian publication?
+
+Many foreign maps show India's boundary differently from the official map. Use a map based on the Survey of India boundary for Indian publications.
+
+## Related posts
+
+- [Design and digital art in India: the complete guide](/blog/design-and-digital-art-india-complete-guide/), the pillar for this category.
+- [Colour basics for designers and artists](/blog/colour-basics-designers-india/)
+- [Typography and fonts in India](/blog/typography-fonts-indian-scripts-licences/)
+- [Print and posters in India](/blog/print-and-posters-iso-sizes-bleed-india/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. W3C WAI, Complex images tutorial; Understanding WCAG 2.2 Success Criterion 1.4.1, Use of Color.
+2. Masataka Okabe and Kei Ito, "Color Universal Design".
+3. Survey of India.
+4. Department of Science and Technology, Guidelines for acquiring and producing geospatial data (2021).
+5. India Code, Criminal Law (Amendment) Act, 1961.
+6. MDN Web Docs, Intl.NumberFormat.
