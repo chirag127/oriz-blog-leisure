@@ -1,0 +1,203 @@
+---
+title: "Electronics and maker projects in India: Arduino, ESP32, soldering safety and the radio rules"
+description: "How to start hobby electronics in India: Arduino vs ESP32 vs Raspberry Pi, a first kit that works, breadboards and multimeters, soldering safely with fume extraction, lithium battery dangers, never working on 230 V mains, which radio bands are delicensed in India for Wi-Fi, Bluetooth and LoRa, WPC equipment type approval for imports, e-waste disposal, and how India compares with the US, UK and EU."
+slug: electronics-maker-arduino-esp32-india
+hub: leisure
+category: collecting-and-hobbies
+subcategory: electronics-and-maker
+tags: [electronics, arduino, esp32, raspberry-pi, soldering, lithium-batteries, wpc, lora, e-waste, india-vs-world]
+type: supporting
+tldr: "Start with an Arduino-compatible board for learning circuits or an ESP32 if you want Wi-Fi and Bluetooth, a breadboard, jumper wires, a few sensors, LEDs and resistors, and a basic multimeter. Work only at low voltages from USB or batteries; never connect projects to 230 V mains until you are trained. Solder in a ventilated space with a fume extractor or fan, because rosin flux fumes can cause asthma. Treat lithium cells with respect: no puncturing, no unprotected charging, no charging unattended. In India, 2.4 GHz, parts of 5 GHz and 865 to 867 MHz are delicensed for low-power devices, but importing radio equipment commercially needs WPC equipment type approval. Dispose of old electronics through authorised e-waste collectors."
+author: "Chirag Singhal"
+published: 2026-12-11
+updated: 2026-12-11
+lastChecked: 2026-12-11
+ymyl: true
+sensitive: false
+sources:
+  - https://pib.gov.in/PressReleseDetailm.aspx?PRID=1884072
+  - https://dot.gov.in/spectrummanagement/delicensed-frequency-bands
+  - https://www.hse.gov.uk/asthma/rosin.htm
+  - https://cpcb.nic.in/e-waste/
+  - https://www.arduino.cc/
+  - https://www.espressif.com/en/products/socs/esp32
+  - https://www.raspberrypi.com/
+---
+
+<Callout type="warning" title="Safety first">
+This post gives general safety guidance drawn from bodies such as the UK Health and Safety Executive and India's Central Pollution Control Board. It is not professional electrical advice. Mains electricity (230 V in India) can kill. Lithium batteries can catch fire. Keep projects at low voltage, supervise children, and get a qualified electrician for anything connected to the mains. Checked on 11 December 2026. This post is part of the [collecting and hobbies guide](/blog/coin-and-note-collecting-india-guide/).
+</Callout>
+
+## In short
+
+- **Pick a board for the goal:** Arduino-compatible for learning, ESP32 for Wi-Fi and Bluetooth projects, Raspberry Pi for a small Linux computer.
+- **Stay at low voltage.** USB (5 V) and small batteries are enough for most hobby projects.
+- **Never work on 230 V mains** without proper training.
+- **Ventilate when soldering.** Rosin flux fumes are a recognised cause of occupational asthma [LIKELY, UK HSE].
+- **Respect lithium cells.** Use protected cells and proper chargers, and never charge unattended.
+- **Radio rules:** low-power use of 2.4 GHz and 865 to 867 MHz is delicensed in India [VERIFIED, PIB and DoT], but commercial imports of radio gear need WPC equipment type approval [LIKELY].
+- **Recycle e-waste** through authorised collectors under the E-Waste (Management) Rules, 2022.
+
+## Choosing a board
+
+| Board family | What it is | Strengths | Good first projects |
+| --- | --- | --- | --- |
+| Arduino Uno and compatibles | A simple microcontroller board | Huge community, simple code, forgiving 5 V logic | Blinking LEDs, temperature sensor, buzzer alarm |
+| ESP32 boards | Microcontroller with Wi-Fi and Bluetooth [VERIFIED, Espressif] | Cheap, powerful, connected | Weather station, Wi-Fi switch for a USB lamp, home sensors |
+| Raspberry Pi | Small single-board Linux computer | Runs full programs, cameras, servers | Media server, camera projects, learning Linux |
+| Micro:bit and similar | Education boards | Built-in LEDs and sensors, block coding | Projects for children |
+
+```mermaid
+flowchart TD
+  A[What do you want to build?] --> B{Need Wi-Fi or Bluetooth?}
+  B -->|Yes| C{Need a full operating system?}
+  C -->|Yes| P[Raspberry Pi]
+  C -->|No| E[ESP32]
+  B -->|No| D{Teaching a child?}
+  D -->|Yes| M[Micro:bit or block-coded Arduino]
+  D -->|No| U[Arduino-compatible board]
+```
+
+Clone boards that follow the open Arduino designs are legal and common in India [LIKELY]. Buy from sellers with clear product pages and reviews; very cheap boards sometimes need extra USB drivers.
+
+## A first kit that works
+
+| Item | Why |
+| --- | --- |
+| One board (Arduino-compatible or ESP32) | The brain |
+| Solderless breadboard and jumper wires | Build circuits without soldering |
+| LEDs, resistors (220 Ω to 10 kΩ), push buttons | Basics of every project |
+| A few sensors: temperature and humidity, light, motion | Real-world input |
+| A small servo or buzzer | Output you can see and hear |
+| USB cable that carries data | Many cheap cables only charge |
+| Basic digital multimeter | Check voltage, continuity and resistance |
+
+Software is free: the Arduino IDE supports Arduino and ESP32 boards [VERIFIED, arduino.cc], and Raspberry Pi OS is a free download [VERIFIED, raspberrypi.com].
+
+## Learning path
+
+```mermaid
+flowchart LR
+  A[Week 1: blink an LED, read a button] --> B[Week 2: sensors and the serial monitor]
+  B --> C[Week 3: displays and motors]
+  C --> D[Week 4: Wi-Fi with ESP32, send data to your phone]
+  D --> E[Month 2: learn to solder; build a permanent project]
+```
+
+Write down what you build and why it failed. Debugging is most of electronics.
+
+## Soldering safely
+
+Soldering joins components with molten metal at around 300 to 400°C.
+
+| Hazard | Control |
+| --- | --- |
+| Burns | Iron stand, heat-resistant mat, never catch a falling iron |
+| Rosin flux fumes | Fume extractor or a fan pulling fumes away from your face, near an open window; rosin fumes can cause occupational asthma [VERIFIED, HSE] |
+| Lead in solder | Prefer lead-free solder; wash hands after soldering; no eating at the bench |
+| Eye injury | Safety glasses when clipping leads |
+| Fire | Switch the iron off at the wall after use |
+
+A temperature-controlled iron is easier to learn with than a cheap fixed-temperature one. Keep the tip clean and tinned.
+
+## Never work on mains
+
+India's household supply is **230 V, 50 Hz**. Touching live mains can stop the heart. For hobby projects:
+
+- Power everything from **USB, a low-voltage adapter or batteries**.
+- To switch a mains appliance, buy a **certified smart plug** instead of building a relay circuit.
+- If you must learn mains work, take a proper course and work under supervision with an isolating transformer and RCD protection.
+- Never open phone chargers, inverters, microwaves or TV power boards. Some parts store dangerous charge even when unplugged.
+
+## Lithium batteries
+
+Lithium-ion and lithium-polymer cells power most portable projects, and they can fail violently.
+
+| Do | Do not |
+| --- | --- |
+| Use cells with protection circuits, or a proper protection board | Use bare cells salvaged from old laptops without testing |
+| Charge with a charger made for the chemistry | Charge with a random USB board on a bed or sofa |
+| Charge on a non-flammable surface, attended | Charge overnight unattended |
+| Store at moderate charge, in a cool place | Leave them in a hot car or in direct sun |
+| Dispose of swollen cells at e-waste or battery collection points | Puncture, crush or throw them in household waste |
+
+Our post on [handheld gaming PCs](/blog/steam-deck-handheld-gaming-india/) has more on power banks and airline rules.
+
+## Radio rules: what you can transmit in India
+
+Many projects use Wi-Fi, Bluetooth or long-range radio such as LoRa. India allows low-power use of certain **delicensed bands** without an individual licence.
+
+| Band | Use | Status in India |
+| --- | --- | --- |
+| 2400 to 2483.5 MHz | Wi-Fi, Bluetooth, many ESP32 projects | Delicensed for low-power use [VERIFIED, DoT] |
+| Parts of 5 GHz | Wi-Fi | Delicensed with conditions [LIKELY, DoT] |
+| 865 to 868 MHz | LoRa, RFID, IoT and M2M | 865 to 868 MHz delicensed for IoT, M2M and RFID uses with power limits; announced in 2022 [VERIFIED, PIB] |
+| 433 MHz | Common in cheap imported remote modules | Check current DoT rules before use [GUESS on status for each sub-band] |
+| Amateur radio bands | Ham radio | Need a licence; see our [ham radio guide](/blog/ham-radio-licence-india-asoc/) |
+
+Two important points:
+
+1. **Delicensed means no spectrum licence** for compliant low-power use. It does not mean any power level or any device is allowed.
+2. **Imports and sales:** radio equipment imported or sold commercially in India needs **Equipment Type Approval (ETA)** from the WPC wing of the Department of Telecommunications [LIKELY]. Buying a ready module from an Indian seller who has done this is simpler than importing in bulk yourself.
+
+Do not use LoRa modules sold for the US 915 MHz band in India; buy modules for the Indian 865 to 867 MHz band.
+
+## E-waste
+
+India's **E-Waste (Management) Rules, 2022** make producers responsible for collecting and recycling electronics through authorised recyclers [LIKELY, CPCB]. For hobbyists:
+
+- Keep a box for dead boards, cables and cells.
+- Drop it at an authorised e-waste collection point or a producer take-back scheme.
+- Never burn wires or boards to recover metal; the smoke is toxic.
+
+## Projects that suit Indian homes
+
+| Project | Board | Notes |
+| --- | --- | --- |
+| Room temperature and humidity logger | ESP32 | Useful for collections and instruments in the monsoon (see our [collectibles storage post](/blog/collectibles-grading-storage-india/)) |
+| Water tank level indicator | Arduino or ESP32 | Use a sealed ultrasonic sensor; keep electronics away from water |
+| Power cut logger | ESP32 on a power bank | Records when mains fails, using the USB supply |
+| Plant soil moisture alert | Arduino or ESP32 | Use corrosion-resistant capacitive sensors |
+| Bird feeder camera | Raspberry Pi | Pairs with our [birdwatching guide](/blog/birdwatching-india-ebird-guide/) |
+
+## India and the world
+
+| Topic | India | United States | United Kingdom | European Union |
+| --- | --- | --- | --- | --- |
+| Mains voltage | 230 V, 50 Hz | 120 V, 60 Hz | 230 V, 50 Hz | 230 V, 50 Hz |
+| LoRa band | 865 to 867 MHz | 902 to 928 MHz | 863 to 870 MHz | 863 to 870 MHz |
+| Radio equipment approval | WPC equipment type approval [LIKELY] | FCC authorisation | UKCA under Radio Equipment Regulations | CE under the Radio Equipment Directive |
+| E-waste | E-Waste (Management) Rules, 2022 | State laws | WEEE Regulations | WEEE Directive |
+
+[LIKELY: foreign rows summarise official sources; check each regulator.]
+
+## Questions people ask
+
+### Is it legal to build a Wi-Fi project at home in India?
+
+Yes, using standard Wi-Fi modules at normal power in the 2.4 GHz band, which is delicensed for low-power use.
+
+### Can children do electronics safely?
+
+Yes, with low-voltage kits, supervision, and an adult handling soldering until the child is ready. Keep lithium cells and button batteries away from small children; swallowed button batteries cause severe injuries.
+
+### Should I learn Arduino or Raspberry Pi first?
+
+Arduino or ESP32 teaches circuits and electronics; Raspberry Pi teaches computing and Linux. For electronics, start with Arduino or ESP32.
+
+## Related posts
+
+- [Coin and banknote collecting in India: the complete guide](/blog/coin-and-note-collecting-india-guide/), the pillar for this category.
+- [Ham radio licence in India: the ASOC exam](/blog/ham-radio-licence-india-asoc/)
+- [Stargazing in India: dark skies and telescopes](/blog/stargazing-india-dark-sky-telescopes/)
+- [Resin art and 3D printing at home: safety and costs](/blog/resin-art-safety-india/)
+
+## Sources
+
+All checked on 11 December 2026.
+
+1. PIB, "Spectrum in 865-868 MHz band delicensed for facilitating IoT and M2M, RFID etc. applications" (PRID 1884072).
+2. Department of Telecommunications, delicensed frequency bands.
+3. UK Health and Safety Executive, rosin-based solder flux fumes and asthma.
+4. Central Pollution Control Board, E-Waste (Management) Rules, 2022.
+5. Arduino, Espressif (ESP32) and Raspberry Pi official sites.
