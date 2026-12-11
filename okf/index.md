@@ -13,7 +13,7 @@ Content repo for the `leisure` hub, one of the 16 oriz.in blog hubs.
 - Migration ledger: `migration.json` (every old item this hub owns, with status).
 - The site shell (Next.js static export, Worker, CI) lives in this same folder. See [site.md](site.md).
 - Location (since 2026-12-11): submodule `hubs/oriz-blog-leisure/` of the blog umbrella `chirag127/oriz-guides`,
-  which is itself inside the top umbrella `chirag127/oriz`. Shared blog assets (`/blog/` index, `/blog/rss.xml`,
+  which is itself inside the top umbrella `chirag127/oriz-root`. Shared blog assets (`/blog/` index, `/blog/rss.xml`,
   redirect list builder, cross-hub checks, taxonomy and blog rules, new-hub template) live in `oriz-guides`.
 
 ## Notes

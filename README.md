@@ -7,7 +7,7 @@ Evergreen guides on movies, streaming, video games, chess, crafts, collecting, p
 
 - Repo: `chirag127/oriz-blog-leisure`.
 - It is a Git submodule at `hubs/oriz-blog-leisure/` in the blog umbrella `chirag127/oriz-guides`.
-- `oriz-guides` is itself part of the top umbrella `chirag127/oriz` (home site, apps, guides, kit).
+- `oriz-guides` is itself part of the top umbrella `chirag127/oriz-root` (home site, apps, guides, kit).
 
 ## Stack
 
