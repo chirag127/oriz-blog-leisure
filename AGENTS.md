@@ -3,6 +3,15 @@
 Leisure blog hub for oriz.in (`/blog/leisure/`). Next.js 16 static export, Fumadocs UI pieces, kit shell from
 vendored `@chirag127/*` tarballs. Read `okf/index.md` first.
 
+## Location
+
+- This repo (`chirag127/oriz-blog-leisure`) is a Git submodule at `hubs/oriz-blog-leisure/` inside the blog
+  umbrella `chirag127/oriz-guides`. The umbrella sits inside the top umbrella `chirag127/oriz` (home site;
+  submodules `apps/`, `guides/`, `kit/`).
+- Workspace path: `C:/ws/repos/own/public/oriz-guides/hubs/oriz-blog-leisure`. The kit is at
+  `C:/ws/repos/own/public/oriz-kit`, which is `../../../oriz-kit` from this folder.
+- Commit and push here first, then bump the pointer in `oriz-guides`.
+
 ## Layout
 
 - `content/<category>/<subcategory>/<slug>.mdx`: posts. Frontmatter contract in `okf/decisions.md`.
@@ -10,7 +19,7 @@ vendored `@chirag127/*` tarballs. Read `okf/index.md` first.
 - `components/`: kit shell wrapper, views, MDX components (Callout, Chart, Mermaid, ToolLink).
 - `app/[...path]/page.tsx`: flat posts `/<slug>/`, category and subcategory listings, `/page/N/` pagination.
 - `scripts/`: postbuild (RSC flatten), check-budget (copied from oriz-kit), check-files, serve-out.
-- `vendor/`: kit tarballs (`file:` dependencies). Refresh from `../oriz-kit/.tarballs/`.
+- `vendor/`: kit tarballs (`file:` dependencies). Refresh from `../../../oriz-kit/.tarballs/` (the oriz-kit repo).
 
 ## Commands
 
