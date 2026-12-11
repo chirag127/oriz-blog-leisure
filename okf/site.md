@@ -33,3 +33,10 @@ generated: { by: claude-code, at: 2026-12-11 }
 ## Measured on 2026-12-11
 
 - 58 posts, 126 HTML pages, 814 output files, JS max 269.1 KB gzip (budget 300 KB).
+
+## Kit 0.2.0 layout (2026-12-11, kit HEAD 83c9487)
+
+- Vendored: ads 0.2.0, consent 0.2.0, layout 0.2.0, seo 0.2.0. The site uses no AI packages, so oz-ai and ai-settings are not vendored.
+- The sidebar collapses to a 56 px rail and peeks a 256 px absolute overlay on hover or keyboard focus. Main does not move.
+- Glossary popovers (`.oz-term-pop`) use `display: none` while closed. With `visibility: hidden` they still widened posts to 503 px at a 390 px viewport.
+- After the move: 126 HTML pages, 815 output files, JS max 270.6 KB gzip (budget 300 KB).
