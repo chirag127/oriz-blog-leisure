@@ -1,4 +1,5 @@
 ---
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import Crumbs from '~/components/Crumbs.astro';
 import HubSidebar from '~/components/HubSidebar.astro';
 import Pagination from '~/components/Pagination.astro';
@@ -35,10 +36,14 @@ const title = page === 1 ? `${HUB.name}: ${HUB.title}` : `All Leisure guides, pa
           <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
             {CATEGORIES.filter((c) => (counts.get(c.slug) ?? 0) > 0).map((c) => (
               <li>
-                <a href={withBase(`/${c.slug}/`)} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
-                  <p class="text-sm text-muted-foreground">{counts.get(c.slug)} guides</p>
-                  <h3 class="mt-1 text-lg font-semibold">{c.name}</h3>
-                  <p class="mt-1 text-sm text-muted-foreground">{c.description}</p>
+                <a href={withBase(`/${c.slug}/`)} class="block h-full">
+                  <Card size="sm" className="h-full hover:bg-muted">
+                    <CardContent className="gap-0">
+                      <p class="text-sm text-muted-foreground">{counts.get(c.slug)} guides</p>
+                      <h3 class="mt-1 text-lg font-semibold">{c.name}</h3>
+                      <p class="mt-1 text-sm text-muted-foreground">{c.description}</p>
+                    </CardContent>
+                  </Card>
                 </a>
               </li>
             ))}

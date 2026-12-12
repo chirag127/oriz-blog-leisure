@@ -1,4 +1,6 @@
 ---
+import { cn } from '@chirag127/oriz-shell';
+import { badgeVariants } from '@chirag127/oriz-shell/ui/badge';
 import Crumbs from '~/components/Crumbs.astro';
 import HubSidebar from '~/components/HubSidebar.astro';
 import Pagination from '~/components/Pagination.astro';
@@ -42,7 +44,7 @@ const title = page > 1 ? `${name}, page ${page}` : subcategory ? `${name}: ${cat
       {!subcategory && (
         <nav aria-label="Topics" class="mt-5 flex flex-wrap gap-2">
           {category.subcategories.filter((s) => (subCounts.get(s.slug) ?? 0) > 0).map((s) => (
-            <a href={withBase(subcategoryHref(category.slug, s.slug))} class="rounded-full border px-3 py-1 text-sm hover:bg-muted">{s.name} <span class="text-muted-foreground">({subCounts.get(s.slug)})</span></a>
+            <a href={withBase(subcategoryHref(category.slug, s.slug))} class={cn(badgeVariants({ variant: 'outline' }), 'h-7 px-3 text-sm')}>{s.name} <span class="text-muted-foreground">({subCounts.get(s.slug)})</span></a>
           ))}
         </nav>
       )}

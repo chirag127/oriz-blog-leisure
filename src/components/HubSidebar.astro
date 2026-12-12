@@ -1,4 +1,5 @@
 ---
+import { Button } from '@chirag127/oriz-shell/ui/button';
 import { withBase } from '~/lib/format';
 import { getCategoryCounts, getSubcategoryCounts } from '~/lib/posts';
 import { CATEGORIES } from '~/lib/taxonomy';
@@ -12,12 +13,12 @@ const counts = getCategoryCounts();
 const subCounts = getSubcategoryCounts();
 const cats = CATEGORIES.filter((c) => (counts.get(c.slug) ?? 0) > 0);
 ---
-<button type="button" id="hub-drawer-open" class="mb-4 inline-flex items-center gap-2 rounded-lg border bg-card px-4 py-2 text-sm font-medium lg:hidden" aria-controls="hub-side" aria-expanded="false">Categories and contents</button>
+<Button type="button" id="hub-drawer-open" variant="outline" className="mb-4 lg:hidden" aria-controls="hub-side" aria-expanded="false">Categories and contents</Button>
 <div id="hub-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 lg:hidden" aria-hidden="true"></div>
 <aside id="hub-side" aria-label="Leisure navigation" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full overflow-y-auto border-r bg-background p-4 transition-transform lg:static lg:z-auto lg:w-64 lg:shrink-0 lg:translate-x-0 lg:self-start lg:rounded-xl lg:border lg:bg-card">
   <div class="mb-3 flex items-center justify-between lg:hidden">
     <span class="font-semibold">Menu</span>
-    <button type="button" id="hub-drawer-close" class="rounded-md border px-3 py-1 text-sm">Close</button>
+    <Button type="button" id="hub-drawer-close" variant="outline" size="sm">Close</Button>
   </div>
   {toc.length > 0 && (
     <nav aria-label="On this page" class="mb-5">

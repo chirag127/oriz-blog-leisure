@@ -1,4 +1,6 @@
 ---
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import Crumbs from '~/components/Crumbs.astro';
 import HubSidebar from '~/components/HubSidebar.astro';
 import PostGrid from '~/components/PostGrid.astro';
@@ -43,20 +45,28 @@ const hasMermaid = html.includes('data-mermaid=');
         ]} />
       </div>
       <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" data-pagefind-ignore="all">
-        {post.type === 'pillar' && <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">Complete guide</span>}
+        {post.type === 'pillar' && <Badge>Complete guide</Badge>}
         <span>{sub?.name}</span><span aria-hidden="true">·</span><span>{post.readingMinutes} min read</span>
       </p>
       <h1 class="mt-2 text-3xl font-bold leading-tight tracking-tight sm:text-4xl" data-pagefind-meta="title">{post.title}</h1>
       <p class="mt-2 text-lg text-muted-foreground">{post.description}</p>
       <p class="mt-1 text-sm text-muted-foreground" data-pagefind-ignore="all">By {post.author}. Updated <time datetime={post.updated}>{formatDate(post.updated)}</time>. Facts last checked <time datetime={post.lastChecked}>{formatDate(post.lastChecked)}</time>.</p>
-      <section aria-label="TL;DR" class="mt-5 max-w-3xl rounded-xl border bg-muted/50 p-4">
-        <p class="mb-1 text-sm font-semibold">TL;DR</p>
-        <p class="leading-relaxed">{post.tldr}</p>
+      <section aria-label="TL;DR" class="mt-5 max-w-3xl">
+        <Card size="sm" className="bg-muted/50">
+          <CardContent className="gap-0">
+            <p class="mb-1 text-sm font-semibold">TL;DR</p>
+            <p class="leading-relaxed">{post.tldr}</p>
+          </CardContent>
+        </Card>
       </section>
       <div class="post-body mt-6" set:html={html} />
       {post.ymyl && (
-        <aside class="mt-8 max-w-3xl rounded-xl border p-4 text-sm text-muted-foreground" data-pagefind-ignore="all">
-          This page touches law, health or money. It is general information, not professional advice. Check the primary sources before you act. Last checked {formatDate(post.lastChecked)}.
+        <aside class="mt-8 max-w-3xl" data-pagefind-ignore="all">
+          <Card size="sm">
+            <CardContent className="text-sm text-muted-foreground">
+              This page touches law, health or money. It is general information, not professional advice. Check the primary sources before you act. Last checked {formatDate(post.lastChecked)}.
+            </CardContent>
+          </Card>
         </aside>
       )}
       {post.related.length > 0 && (

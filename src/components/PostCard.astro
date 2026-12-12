@@ -1,4 +1,6 @@
 ---
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import { formatDate, withBase } from '~/lib/format';
 import type { PostSummary } from '~/lib/posts';
 import { getCategory, getSubcategory, postHref } from '~/lib/taxonomy';
@@ -8,14 +10,18 @@ const { post } = Astro.props as Props;
 const sub = getSubcategory(post.category, post.subcategory);
 const category = getCategory(post.category);
 ---
-<a href={withBase(postHref(post.slug))} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
-  <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-    {post.type === 'pillar' && <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">Complete guide</span>}
-    <span>{sub?.name ?? category?.name}</span>
-    <span aria-hidden="true">·</span>
-    <span>{post.readingMinutes} min read</span>
-  </p>
-  <h3 class="mt-1 text-lg font-semibold leading-snug">{post.title}</h3>
-  <p class="mt-1 line-clamp-3 text-sm text-muted-foreground">{post.description}</p>
-  <p class="mt-2 text-xs text-muted-foreground">Updated {formatDate(post.updated)}</p>
+<a href={withBase(postHref(post.slug))} class="block h-full">
+  <Card size="sm" className="h-full gap-1 hover:bg-muted">
+    <CardContent className="gap-0">
+      <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+        {post.type === 'pillar' && <Badge>Complete guide</Badge>}
+        <span>{sub?.name ?? category?.name}</span>
+        <span aria-hidden="true">·</span>
+        <span>{post.readingMinutes} min read</span>
+      </p>
+      <h3 class="mt-1 text-lg font-semibold leading-snug">{post.title}</h3>
+      <p class="mt-1 line-clamp-3 text-sm text-muted-foreground">{post.description}</p>
+      <p class="mt-2 text-xs text-muted-foreground">Updated {formatDate(post.updated)}</p>
+    </CardContent>
+  </Card>
 </a>
