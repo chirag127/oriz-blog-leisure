@@ -1,0 +1,32 @@
+---
+import '~/styles/global.css';
+import Base from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+import { withBase } from '~/lib/format';
+import { CATEGORIES, HUB } from '~/lib/taxonomy';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const { title = `${HUB.name}: ${HUB.title}`, description = HUB.tagline, noindex = false, jsonLd } = Astro.props as Props;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const nav = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'All blogs', href: `${HUB.origin}/blog/` },
+];
+const cats = CATEGORIES.map((c) => ({ label: c.name, href: withBase(`/${c.slug}/`) }));
+const more = [
+  { label: 'All Oriz blogs', href: `${HUB.origin}/blog/` },
+  { label: 'Source code (MIT)', href: HUB.repoUrl },
+];
+---
+<Base title={title} description={description} siteName={HUB.name} siteUrl={HUB.url} jsonLd={ld} noindex={noindex}>
+  <Header slot="header" name="Oriz Leisure" homeHref={withBase('/')} badge="LEI" section="Leisure" nav={nav} />
+  <link slot="head" rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+  <slot />
+  <Footer slot="footer" name={HUB.name} blurb={HUB.tagline} sectionTitle="Leisure" links={cats} more={more} credit="Evergreen, non-sponsored guides." />
+</Base>

@@ -1,0 +1,17 @@
+---
+import HubView from '~/components/HubView.astro';
+import ListingView from '~/components/ListingView.astro';
+import PostView from '~/components/PostView.astro';
+import { getPostsByCategory, getPostsBySubcategory } from '~/lib/posts';
+import { allRoutePaths, resolveRoute } from '~/lib/routes';
+
+export function getStaticPaths() {
+  return allRoutePaths().map((path) => ({ params: { path: path.join('/') } }));
+}
+const route = resolveRoute((Astro.params.path ?? '').split('/'));
+if (!route) throw new Error(`No route for ${Astro.params.path}`);
+---
+{route.kind === 'post' && <PostView post={route.post} />}
+{route.kind === 'hub' && <HubView page={route.page} />}
+{route.kind === 'category' && <ListingView category={route.category} posts={getPostsByCategory(route.category.slug)} page={route.page} />}
+{route.kind === 'subcategory' && <ListingView category={route.category} subcategory={route.subcategory} posts={getPostsBySubcategory(route.category.slug, route.subcategory.slug)} page={route.page} />}

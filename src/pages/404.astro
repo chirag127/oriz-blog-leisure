@@ -1,0 +1,12 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { withBase } from '~/lib/format';
+---
+<BaseLayout title="Page not found | Oriz Leisure" description="This page is not here." noindex>
+  <div class="px-4 py-12 sm:px-6">
+    <p class="text-sm font-medium text-muted-foreground">404</p>
+    <h1 class="mt-1 text-3xl font-bold tracking-tight">This page is not here</h1>
+    <p class="mt-2 max-w-xl text-muted-foreground">The guide may have moved. Try the Leisure home page or press Ctrl+K to search.</p>
+    <a href={withBase('/')} class="mt-4 inline-block rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">Go to Leisure home</a>
+  </div>
+</BaseLayout>

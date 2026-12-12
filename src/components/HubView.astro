@@ -1,0 +1,61 @@
+---
+import Crumbs from '~/components/Crumbs.astro';
+import HubSidebar from '~/components/HubSidebar.astro';
+import Pagination from '~/components/Pagination.astro';
+import PostGrid from '~/components/PostGrid.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { withBase } from '~/lib/format';
+import { getAllPosts, getCategoryCounts, paginate } from '~/lib/posts';
+import { webSiteJsonLd } from '~/lib/seo';
+import { CATEGORIES, HUB, hubPageHref } from '~/lib/taxonomy';
+
+interface Props { page: number }
+const { page } = Astro.props as Props;
+const posts = getAllPosts();
+const counts = getCategoryCounts();
+const pillars = posts.filter((p) => p.type === 'pillar');
+const latest = paginate(posts, page);
+const hrefs = Array.from({ length: latest.totalPages }, (_, i) => withBase(hubPageHref(i + 1)));
+const toc = page === 1
+  ? [{ id: 'categories', label: 'Categories' }, ...(pillars.length ? [{ id: 'guides', label: 'Complete guides' }] : []), { id: 'latest', label: 'Latest guides' }]
+  : [{ id: 'latest', label: 'All guides' }];
+const title = page === 1 ? `${HUB.name}: ${HUB.title}` : `All Leisure guides, page ${page}`;
+---
+<BaseLayout title={title} description={HUB.tagline} jsonLd={page === 1 ? webSiteJsonLd() : []}>
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+    <HubSidebar toc={toc} />
+    <article class="min-w-0 flex-1">
+      <Crumbs items={[{ label: 'Blog', href: `${HUB.origin}/blog/` }, { label: 'Leisure' }]} />
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{HUB.title}</h1>
+      <p class="mt-2 text-lg text-muted-foreground">{HUB.tagline}</p>
+      <p class="mt-1 text-sm text-muted-foreground">{posts.length} guides. No sponsored posts, no affiliate links.</p>
+      {page === 1 && (
+        <section id="categories" class="mt-8 scroll-mt-4">
+          <h2 class="text-xl font-semibold">Categories</h2>
+          <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
+            {CATEGORIES.filter((c) => (counts.get(c.slug) ?? 0) > 0).map((c) => (
+              <li>
+                <a href={withBase(`/${c.slug}/`)} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
+                  <p class="text-sm text-muted-foreground">{counts.get(c.slug)} guides</p>
+                  <h3 class="mt-1 text-lg font-semibold">{c.name}</h3>
+                  <p class="mt-1 text-sm text-muted-foreground">{c.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {page === 1 && pillars.length > 0 && (
+        <section id="guides" class="mt-10 scroll-mt-4">
+          <h2 class="mb-3 text-xl font-semibold">Complete guides</h2>
+          <PostGrid posts={pillars} />
+        </section>
+      )}
+      <section id="latest" class="mt-10 scroll-mt-4">
+        <h2 class="mb-3 text-xl font-semibold">{page === 1 ? 'Latest guides' : `All guides, page ${page}`}</h2>
+        <PostGrid posts={latest.items} />
+        <Pagination page={latest.page} totalPages={latest.totalPages} hrefs={hrefs} />
+      </section>
+    </article>
+  </div>
+</BaseLayout>

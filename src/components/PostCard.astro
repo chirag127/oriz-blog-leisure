@@ -1,0 +1,21 @@
+---
+import { formatDate, withBase } from '~/lib/format';
+import type { PostSummary } from '~/lib/posts';
+import { getCategory, getSubcategory, postHref } from '~/lib/taxonomy';
+
+interface Props { post: PostSummary }
+const { post } = Astro.props as Props;
+const sub = getSubcategory(post.category, post.subcategory);
+const category = getCategory(post.category);
+---
+<a href={withBase(postHref(post.slug))} class="block h-full rounded-lg border bg-card p-4 hover:bg-muted">
+  <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    {post.type === 'pillar' && <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">Complete guide</span>}
+    <span>{sub?.name ?? category?.name}</span>
+    <span aria-hidden="true">·</span>
+    <span>{post.readingMinutes} min read</span>
+  </p>
+  <h3 class="mt-1 text-lg font-semibold leading-snug">{post.title}</h3>
+  <p class="mt-1 line-clamp-3 text-sm text-muted-foreground">{post.description}</p>
+  <p class="mt-2 text-xs text-muted-foreground">Updated {formatDate(post.updated)}</p>
+</a>

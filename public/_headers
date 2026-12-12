@@ -1,4 +1,4 @@
-/blog/leisure/_next/static/*
+/blog/leisure/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
 /blog/leisure/pagefind/*

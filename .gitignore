@@ -1,6 +1,6 @@
 node_modules/
-.next/
-out/
+dist/
+.astro/
 .wrangler/
 *.log
 .DS_Store
@@ -9,5 +9,4 @@ out/
 !.env.example
 test-results/
 playwright-report/
-next-env.d.ts
 tsconfig.tsbuildinfo

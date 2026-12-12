@@ -1,0 +1,14 @@
+---
+interface Props { page: number; totalPages: number; hrefs: string[] }
+const { page, totalPages, hrefs } = Astro.props as Props;
+const cls = 'inline-flex h-9 min-w-9 items-center justify-center rounded-md border px-3 text-sm hover:bg-muted';
+---
+{totalPages > 1 && (
+  <nav aria-label="Pages" class="mt-6 flex flex-wrap items-center gap-2">
+    {page > 1 && <a href={hrefs[page - 2]} class={cls} rel="prev">Previous</a>}
+    {hrefs.map((h, i) => i + 1 === page
+      ? <span aria-current="page" class={`${cls} bg-primary text-primary-foreground`}>{i + 1}</span>
+      : <a href={h} class={cls}>{i + 1}</a>)}
+    {page < totalPages && <a href={hrefs[page]} class={cls} rel="next">Next</a>}
+  </nav>
+)}

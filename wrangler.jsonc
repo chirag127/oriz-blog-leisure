@@ -3,7 +3,7 @@
   "name": "oriz-blog-leisure",
   "compatibility_date": "2026-12-10",
   "assets": {
-    "directory": "./out",
+    "directory": "./dist",
     "base_path": "/blog/leisure",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"

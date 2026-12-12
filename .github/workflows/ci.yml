@@ -19,18 +19,16 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
-      # pnpm version comes from packageManager in package.json.
-      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm test
-      - run: pnpm build
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
       - name: Speed budget (300 KB gzip JS per page, blog)
-        run: pnpm check:budget
+        run: npm run check:budget
       - name: File count (Worker limit 20,000; fail above 19,000)
-        run: pnpm check:files
+        run: npm run check:files

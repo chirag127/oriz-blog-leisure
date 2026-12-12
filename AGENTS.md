@@ -1,7 +1,7 @@
 # oriz-blog-leisure agent instructions
 
-Leisure blog hub for oriz.in (`/blog/leisure/`). Next.js 16 static export, Fumadocs UI pieces, kit shell from
-vendored `@chirag127/*` tarballs. Read `okf/index.md` first.
+Leisure blog hub for oriz.in (`/blog/leisure/`). Astro 7 static site, oriz-shell and oriz-design from
+`file:` links to oriz-kit. Read `okf/index.md` first.
 
 ## Location
 
@@ -25,14 +25,14 @@ vendored `@chirag127/*` tarballs. Read `okf/index.md` first.
 
 | Job | Command | Healthy output |
 | --- | --- | --- |
-| Install | `pnpm install` | `Done in ...` |
-| Typecheck | `pnpm typecheck` | no output, exit 0 |
-| Lint | `pnpm lint` | `Checked N files ... No fixes applied.` |
-| Test | `pnpm test` | `Test Files  1 passed (1)` |
-| Build | `pnpm build` | `postbuild: flattened ...` then Pagefind `Indexed N pages` |
-| Budget | `pnpm check:budget` | `budget OK: N pages; JS max N KB of 300 KB` |
-| Files | `pnpm check:files` | `file check OK: N files (limit 19000)` |
-| Preview | `PORT=4391 pnpm preview` | serves `http://127.0.0.1:<port>/blog/leisure/` |
+| Install | `npm install` | `Done in ...` |
+| Typecheck | `npm run typecheck` | no output, exit 0 |
+| Lint | `npm run lint` | `Checked N files ... No fixes applied.` |
+| Test | `npm run test` | `Test Files  1 passed (1)` |
+| Build | `npm run build` | `postbuild: flattened ...` then Pagefind `Indexed N pages` |
+| Budget | `npm run check:budget` | `budget OK: N pages; JS max N KB of 300 KB` |
+| Files | `npm run check:files` | `file check OK: N files (limit 19000)` |
+| Preview | `npm run preview` | serves `http://127.0.0.1:<port>/blog/leisure/` |
 
 ## Rules
 

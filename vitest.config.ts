@@ -4,12 +4,12 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
-      '@': resolve(process.cwd()),
+      '@': resolve(process.cwd(), 'src'),
     },
   },
   test: {
     include: ['tests/unit/**/*.test.ts', 'tests/unit/**/*.test.tsx'],
-    exclude: ['tests/e2e/**', 'node_modules/**', 'out/**', '.next/**'],
+    exclude: ['node_modules/**', 'dist/**'],
     environment: 'node',
   },
 });

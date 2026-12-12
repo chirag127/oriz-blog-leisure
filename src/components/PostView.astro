@@ -1,0 +1,71 @@
+---
+import Crumbs from '~/components/Crumbs.astro';
+import HubSidebar from '~/components/HubSidebar.astro';
+import PostGrid from '~/components/PostGrid.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { formatDate, withBase } from '~/lib/format';
+import { compilePostMdx } from '~/lib/mdx';
+import type { PostRecord } from '~/lib/posts';
+import { articleJsonLd, breadcrumbListJsonLd, faqPageJsonLd, hubAbsoluteUrl } from '~/lib/seo';
+import { categoryHref, getCategory, getSubcategory, HUB, postHref, subcategoryHref } from '~/lib/taxonomy';
+
+interface Props { post: PostRecord }
+const { post } = Astro.props as Props;
+const { html, toc } = await compilePostMdx(post.body, post.glossary);
+const category = getCategory(post.category);
+const sub = getSubcategory(post.category, post.subcategory);
+const url = hubAbsoluteUrl(postHref(post.slug));
+const jsonLd = [
+  articleJsonLd({ headline: post.title, description: post.description, url, datePublished: post.published, dateModified: post.updated, authorName: post.author }),
+  breadcrumbListJsonLd([
+    { name: 'Blog', url: `${HUB.origin}/blog/` },
+    { name: 'Leisure', url: HUB.url },
+    { name: category?.name ?? post.category, url: hubAbsoluteUrl(categoryHref(post.category)) },
+    { name: sub?.name ?? post.subcategory, url: hubAbsoluteUrl(subcategoryHref(post.category, post.subcategory)) },
+    { name: post.title, url },
+  ]),
+  ...(post.faqs.length > 0 ? [faqPageJsonLd(post.faqs)] : []),
+];
+const sideToc = toc.filter((t) => t.depth === 2).map((t) => ({ id: t.url.slice(1), label: t.title }));
+const hasMermaid = html.includes('data-mermaid=');
+---
+<BaseLayout title={`${post.title} | ${HUB.name}`} description={post.description} jsonLd={jsonLd}>
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+    <HubSidebar currentCategory={post.category} toc={sideToc} />
+    <article class="min-w-0 flex-1" data-pagefind-body>
+      <div data-pagefind-ignore="all">
+        <Crumbs items={[
+          { label: 'Blog', href: `${HUB.origin}/blog/` },
+          { label: 'Leisure', href: withBase('/') },
+          { label: category?.name ?? post.category, href: withBase(categoryHref(post.category)) },
+          { label: sub?.name ?? post.subcategory, href: withBase(subcategoryHref(post.category, post.subcategory)) },
+          { label: post.title },
+        ]} />
+      </div>
+      <p class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" data-pagefind-ignore="all">
+        {post.type === 'pillar' && <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">Complete guide</span>}
+        <span>{sub?.name}</span><span aria-hidden="true">·</span><span>{post.readingMinutes} min read</span>
+      </p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight tracking-tight sm:text-4xl" data-pagefind-meta="title">{post.title}</h1>
+      <p class="mt-2 text-lg text-muted-foreground">{post.description}</p>
+      <p class="mt-1 text-sm text-muted-foreground" data-pagefind-ignore="all">By {post.author}. Updated <time datetime={post.updated}>{formatDate(post.updated)}</time>. Facts last checked <time datetime={post.lastChecked}>{formatDate(post.lastChecked)}</time>.</p>
+      <section aria-label="TL;DR" class="mt-5 max-w-3xl rounded-xl border bg-muted/50 p-4">
+        <p class="mb-1 text-sm font-semibold">TL;DR</p>
+        <p class="leading-relaxed">{post.tldr}</p>
+      </section>
+      <div class="post-body mt-6" set:html={html} />
+      {post.ymyl && (
+        <aside class="mt-8 max-w-3xl rounded-xl border p-4 text-sm text-muted-foreground" data-pagefind-ignore="all">
+          This page touches law, health or money. It is general information, not professional advice. Check the primary sources before you act. Last checked {formatDate(post.lastChecked)}.
+        </aside>
+      )}
+      {post.related.length > 0 && (
+        <section id="related" class="mt-10" data-pagefind-ignore="all">
+          <h2 class="mb-3 text-xl font-semibold">Related guides</h2>
+          <PostGrid posts={post.related} />
+        </section>
+      )}
+    </article>
+  </div>
+  {hasMermaid && <script>import '~/scripts/mermaid-init.ts';</script>}
+</BaseLayout>

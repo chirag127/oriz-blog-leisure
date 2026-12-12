@@ -1,0 +1,55 @@
+---
+import Crumbs from '~/components/Crumbs.astro';
+import HubSidebar from '~/components/HubSidebar.astro';
+import Pagination from '~/components/Pagination.astro';
+import PostGrid from '~/components/PostGrid.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { withBase } from '~/lib/format';
+import { paginate, type PostRecord } from '~/lib/posts';
+import { breadcrumbListJsonLd, hubAbsoluteUrl } from '~/lib/seo';
+import { categoryHref, type CategoryDef, HUB, type SubcategoryDef, subcategoryHref } from '~/lib/taxonomy';
+
+interface Props { category: CategoryDef; subcategory?: SubcategoryDef; posts: PostRecord[]; page: number }
+const { category, subcategory, posts, page } = Astro.props as Props;
+const result = paginate(posts, page);
+const hrefFor = (n: number) => subcategory ? subcategoryHref(category.slug, subcategory.slug, n) : categoryHref(category.slug, n);
+const hrefs = Array.from({ length: result.totalPages }, (_, i) => withBase(hrefFor(i + 1)));
+const name = subcategory ? subcategory.name : category.name;
+const subCounts = new Map<string, number>();
+for (const p of posts) subCounts.set(p.subcategory, (subCounts.get(p.subcategory) ?? 0) + 1);
+const crumbs = [
+  { label: 'Blog', href: `${HUB.origin}/blog/` },
+  { label: 'Leisure', href: withBase('/') },
+  ...(subcategory ? [{ label: category.name, href: withBase(categoryHref(category.slug)) }] : []),
+  { label: name },
+];
+const ld = breadcrumbListJsonLd([
+  { name: 'Blog', url: `${HUB.origin}/blog/` },
+  { name: 'Leisure', url: HUB.url },
+  ...(subcategory ? [{ name: category.name, url: hubAbsoluteUrl(categoryHref(category.slug)) }] : []),
+  { name, url: hubAbsoluteUrl(hrefFor(page)) },
+]);
+const title = page > 1 ? `${name}, page ${page}` : subcategory ? `${name}: ${category.name}` : name;
+---
+<BaseLayout title={title} description={subcategory ? subcategory.summary : category.description} jsonLd={ld}>
+  <div class="flex w-full flex-col px-4 py-6 sm:px-6 lg:flex-row lg:gap-8">
+    <HubSidebar currentCategory={category.slug} />
+    <article class="min-w-0 flex-1">
+      <Crumbs items={crumbs} />
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{name}{page > 1 && <span class="text-muted-foreground"> (page {page})</span>}</h1>
+      <p class="mt-2 text-lg text-muted-foreground">{subcategory ? subcategory.summary : category.description}</p>
+      <p class="mt-1 text-sm text-muted-foreground">{posts.length} {posts.length === 1 ? 'guide' : 'guides'}. Complete guides are listed first.</p>
+      {!subcategory && (
+        <nav aria-label="Topics" class="mt-5 flex flex-wrap gap-2">
+          {category.subcategories.filter((s) => (subCounts.get(s.slug) ?? 0) > 0).map((s) => (
+            <a href={withBase(subcategoryHref(category.slug, s.slug))} class="rounded-full border px-3 py-1 text-sm hover:bg-muted">{s.name} <span class="text-muted-foreground">({subCounts.get(s.slug)})</span></a>
+          ))}
+        </nav>
+      )}
+      <div class="mt-6">
+        <PostGrid posts={result.items} />
+        <Pagination page={result.page} totalPages={result.totalPages} hrefs={hrefs} />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
